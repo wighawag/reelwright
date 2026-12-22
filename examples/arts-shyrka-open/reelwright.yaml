@@ -1,0 +1,40 @@
+# Tier 2 of docs/pipelines.md: the arts cutscenes on shyrka with stronger open-weight models whose licences
+# carry revenue caps: FLUX.3 Image Klein for every still (USD 5M cap) and LTX-2.5 for motion shots, with sound
+# (USD 10M cap). Talking shots (LongCat), voice (Qwen3-TTS) and music (ACE-Step) are the clean tier-1 models.
+# Inputs are copies of ../arts-shyrka; the cache is shared with ../arts (link .reelwright/cache).
+name: arts-cutscenes-shyrka-open
+
+delivery:
+  resolution: 1280x720
+  fps: 24
+  webm: { video: av1, targetKbps: 1200, audioKbps: 96 }
+  mp4: { targetKbps: 1800, audioKbps: 128 }
+  loudness: { integratedLufs: -16, truePeakDb: -1 }
+  subtitles: [en]
+
+adapters:
+  image: local/flux3-klein
+  video.talking: local/longcat-avatar-1.5
+  video.motion: local/ltx25-i2v
+  tts: local/qwen3-tts
+  music: local/ace-step-1.5
+
+adapterOptions:
+  local/longcat-avatar-1.5:
+    pollMs: 15000
+    workerIdentity: "LongCat-Video-Avatar-1.5@3d420ed2e9078f8d@6b3f4b8582a8@rocm-2"
+    resolution: 480p
+
+workers:
+  longcat: { url: "http://shyrka.local:8090" }
+  # ssh target for sd-cli; 'local' when reel itself runs on shyrka.
+  sdcpp: { url: "ssh://shyrka.local" }
+
+budget:
+  perRunUsd: 0
+  takes: { cast.sheet: 3, set.sheet: 2, tts: 2, keyframe: 3, video: 1, music: 2 }
+
+licencePolicy: clean
+overrides:
+  # Accepted revenue caps, recorded in every manifest and in provenance (docs/pipelines.md, tier 2).
+  allowAdapters: [local/flux3-klein, local/ltx25-i2v]

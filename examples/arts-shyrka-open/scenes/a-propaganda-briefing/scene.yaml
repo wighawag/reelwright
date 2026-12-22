@@ -1,0 +1,86 @@
+id: a-propaganda-briefing
+title: "Briefing: The Greywater Frontier"
+style: fmv-1995
+set: war-room
+cast: [aldric-vane]
+lines:
+  - id: l1
+    speaker: aldric-vane
+    text: "Commander. Thank you for coming. Please, stand at ease."
+    direction: "warm, welcoming, a small smile"
+  - id: l2
+    speaker: aldric-vane
+    text: "Three days ago our survey wagons reached the Greywater frontier. What they found should have made us all rich."
+    direction: "confiding, leaning in slightly"
+  - id: l3
+    speaker: aldric-vane
+    text: "Instead, they found the orcs. Savage, numberless, and armed. They burn what they cannot carry."
+    direction: "grave, the smile gone"
+  - id: l4
+    speaker: aldric-vane
+    text: "Every settlement on that frontier is a family. Farmers. Children. Our people."
+    direction: "heartfelt, a slight catch in the voice"
+  - id: l5
+    speaker: aldric-vane
+    text: "Take your company north. Secure the vein. Protect the settlers. The Realm is counting on you, Commander."
+    direction: "rousing, building to a proud finish"
+shots:
+  - id: s1
+    kind: talking
+    line: l1
+    framing: medium
+    camera: static
+    # Local edit vs ../arts: framed from the waist up so the table's legs and underside are out of frame; with the
+    # whole table visible, his robe showed between its legs and he looked like he stood inside it.
+    action: "standing a full step behind the far side of the map table, leaning forward with both gloved hands resting on the table's far edge; framed from the waist up, only the near part of the table top shows along the bottom of the frame, the table legs are out of frame"
+  - id: s2
+    kind: talking
+    line: l2
+    framing: close-up
+    camera: static
+  - id: s3
+    kind: motion
+    durationS: 3
+    camera: static
+    # The keyframe is the moment before; the motion is the slam. Keep the clip's own audio for the impact.
+    # Local edit vs ../arts: a tight insert on the table top with no set reference (klein copies the set sheet's wide
+    # view) and no character in shot. The arm enters from the bottom edge of frame, where the person stands at the
+    # table, so the hand is visibly attached to something; the motion is a small, simple press (the big swing of the
+    # previous version came out as a flailing arm).
+    setReference: false
+    framing: "tight overhead insert, close on the table top"
+    startFrame: "Tight overhead close-up looking down on the painted map on the table top, which fills the whole frame. A man's right forearm in a steel vambrace and a dark leather gauntlet enters from the bottom edge of the frame, attached to an arm that continues out of frame at the bottom; the gloved hand grips a heavy carved gold marker and holds it a few centimetres above the river Greywater, next to a small cluster of black orc figurines standing upright on the map."
+    subject: "Static overhead close-up of the painted map: the gloved hand, its forearm entering from the bottom edge of the frame, presses the heavy gold marker straight down onto the river Greywater with a firm thud; the small black orc figurines next to it tip over. The arm stays connected to the bottom edge of the frame the whole time; only the hand and forearm move, a short distance."
+    keepAudio: true
+  - id: s4
+    kind: talking
+    line: l3
+    framing: medium
+    camera: slow push-in
+  - id: s5
+    kind: talking
+    line: l4
+    framing: close-up
+    camera: static
+  - id: s6
+    kind: motion
+    durationS: 3
+    # Local edit: no set reference, so the edit model frames the banner instead of copying the set sheet's wide view.
+    setReference: false
+    framing: "close-up on the banner, which fills most of the frame"
+    location: "one rough stone wall of the war room, with an iron candle sconce beside the banner"
+    startFrame: "Tight close-up of one royal-blue and gold sunburst banner of the Realm that fills the whole frame, from its iron hanging rod at the top to its fringed lower edge, hanging on a rough stone wall, warmly lit from the side by a candle sconce. Only the banner and a little stone wall around it are visible: no table, no floor, no window."
+    camera: "very slow, gentle push-in; the top of the banner and its hanging rod stay in frame"
+    subject: "The royal-blue and gold sunburst banner of the Realm hanging on the war-room wall, lit by candle sconces."
+    keepAudio: false
+  - id: s7
+    kind: talking
+    line: l5
+    framing: medium
+    camera: static
+    action: "straightens up proudly, gives a firm nod at the end"
+music:
+  cue: "a short heroic brass fanfare sting with timpani, ending on a bold major chord"
+  at: end
+  durationS: 6
+  gainDb: -4

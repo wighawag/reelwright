@@ -1,0 +1,265 @@
+{
+  "schema": "reelwright/lock@1",
+  "picks": {
+    "a-propaganda-briefing-v2/keyframe:s1": {
+      "take": 2,
+      "key": "41051e679e83ac40c2d006dd008ca5ca02f312fb8b68555100413d84d9df931b",
+      "adapter": "google/nano-banana-2.1@2",
+      "model": "gemini-nano-banana-2.1",
+      "outputs": [
+        "64c9d1da8bf4fcaf457a7c4f6ae7d603a751c68033cd10d2d552eeb10ecab7d4.jpg"
+      ],
+      "costUsd": 0.075789
+    },
+    "a-propaganda-briefing-v2/line:l1": {
+      "take": 0,
+      "key": "b866ed40dd4bf52091d60e7bf745cfe24a07578ae2480944c2db82a4dea1d971",
+      "adapter": "google/flash-tts-3.8@2",
+      "model": "gemini-3.8-flash-tts",
+      "outputs": [
+        "02bcfb40397bf2a5c16ac6ed66f706047b3a6f697ec688731fc9f739c67fecf0.wav"
+      ],
+      "costUsd": 0.0021915
+    },
+    "a-propaganda-briefing-v2/line:l2": {
+      "take": 0,
+      "key": "cfd8fb6614d72d1cb2fdf083943784c525529efa4092a6335d1dd69c0678938c",
+      "adapter": "google/flash-tts-3.8@2",
+      "model": "gemini-3.8-flash-tts",
+      "outputs": [
+        "de9ff098c593f0cbaa0737e1411b59abbb18a2a8b498d46dc5484931c509d107.wav"
+      ],
+      "costUsd": 0.0024245
+    },
+    "a-propaganda-briefing-v2/line:l3": {
+      "take": 0,
+      "key": "36c00d60b65b66e589224a4e8cd62ebb6f5d675215e77a480d96cdfbef11415e",
+      "adapter": "google/flash-tts-3.8@2",
+      "model": "gemini-3.8-flash-tts",
+      "outputs": [
+        "999f111be8a54f5c381d356eb1db48285db5d94463635a3e5b6fc668d38cc7c6.wav"
+      ],
+      "costUsd": 0.0023625
+    },
+    "a-propaganda-briefing-v2/line:l4": {
+      "take": 0,
+      "key": "601e35fc759f2e9f9233c5e405336a81b604a2ef776fc4677fe94b419e516038",
+      "adapter": "google/flash-tts-3.8@2",
+      "model": "gemini-3.8-flash-tts",
+      "outputs": [
+        "fce5f5f86120ee71f6464d3163e4e5bbce96823413ec584908f9bd8e0f3a7557.wav"
+      ],
+      "costUsd": 0.00236
+    },
+    "a-propaganda-briefing-v2/line:l5": {
+      "take": 0,
+      "key": "959df08a98a040b9036591b2a68a921dc5010a4902e6d7d6075636262c55e150",
+      "adapter": "google/flash-tts-3.8@2",
+      "model": "gemini-3.8-flash-tts",
+      "outputs": [
+        "928d83b8c4c5224f76b3a8d79ff9194212fa50d5f1d8a7109a22bb1a47706180.wav"
+      ],
+      "costUsd": 0.0022425
+    },
+    "a-propaganda-briefing-v2/video:s1": {
+      "take": 0,
+      "key": "431789996b1c2135ee02c61e65521262a27b0cbef339c29f4668220035cbc621",
+      "adapter": "google/omni-flash-1.2-talking@1",
+      "model": "gemini-omni-1.2-flash",
+      "outputs": [
+        "754089e957f3f84542a54bfd482e683ac0a436e17b90620f6f821a9a7b2b6670.mp4",
+        "4dc74aaef8e435f880ad71552e68bc7e3954ad05da617f0fc0acaf03ff90be76.wav"
+      ],
+      "costUsd": 0.771657
+    },
+    "a-propaganda-briefing-v2/video:s2": {
+      "take": 0,
+      "key": "295d1f8828602f2d3b5d623aea119dbeff9fd4319ab12bba4932448544be29ff",
+      "adapter": "google/omni-flash-1.2-talking@1",
+      "model": "gemini-omni-1.2-flash",
+      "outputs": [
+        "1851b93787711289ed7955166cc7352ddc0bae81d413624a20f8fec1e217aabd.mp4",
+        "287289d599d1f900995e2e92aa459d7b8ac72243705276d92f40a9065c571118.wav"
+      ],
+      "costUsd": 0.801519
+    },
+    "a-propaganda-briefing-v2/video:s3": {
+      "take": 0,
+      "key": "a821a30f442af6ef8949ad71a17877b803eab7c5ab3c9f23898a3f169154ebc4",
+      "adapter": "google/omni-flash-1.2-talking@1",
+      "model": "gemini-omni-1.2-flash",
+      "outputs": [
+        "745b8a3afe63e0c12d7610983878a8b8f832abf9587bb30ee54d724574f1cdbc.mp4",
+        "8c6905efb302bf4e634b8c7e959bb2e6abc20f28d31cd08b42d9062206d74c42.wav"
+      ],
+      "costUsd": 0.702642
+    },
+    "a-propaganda-briefing-v2/video:s4": {
+      "take": 0,
+      "key": "22e89ccd90a437dce8f975fb7b7ee4a045c224c8e48d01a3bfb5de9189abc8ca",
+      "adapter": "google/omni-flash-1.2-talking@1",
+      "model": "gemini-omni-1.2-flash",
+      "outputs": [
+        "8dd95b912abe4017906c29afb0d9cd1f2cd74ac29d15243bba14c8a6230e8755.mp4",
+        "de4380ff904d813c251d728f6023485a15520a5ef0956166d7f43152b04f39fb.wav"
+      ],
+      "costUsd": 0.791169
+    },
+    "a-propaganda-briefing-v2/video:s5": {
+      "take": 0,
+      "key": "e6e3242e6435f19ea4e276769222aeab49bc8e12e2c21ac202801bb089fb6b67",
+      "adapter": "google/omni-flash-1.2-talking@1",
+      "model": "gemini-omni-1.2-flash",
+      "outputs": [
+        "bb61e09e82f51b9576e9eab1d08acd03a2de3e3a845a01258ce544734c0cfea2.mp4",
+        "8a09ecbe66704ef8a55a67ecee9328fe53480c80f5f66b34b27eb88a048bedff.wav"
+      ],
+      "costUsd": 0.963453
+    },
+    "a-propaganda-briefing/keyframe:s1": {
+      "take": 2,
+      "key": "41051e679e83ac40c2d006dd008ca5ca02f312fb8b68555100413d84d9df931b",
+      "adapter": "google/nano-banana-2.1@2",
+      "model": "gemini-nano-banana-2.1",
+      "outputs": [
+        "64c9d1da8bf4fcaf457a7c4f6ae7d603a751c68033cd10d2d552eeb10ecab7d4.jpg"
+      ],
+      "costUsd": 0.075789
+    },
+    "a-propaganda-briefing/line:l1": {
+      "take": 1,
+      "key": "44c11c7ebe847c9b7498068fdd9a70343269b5af19cf4f0de30d14208d997d98",
+      "adapter": "google/flash-tts-3.8@2",
+      "model": "gemini-3.8-flash-tts",
+      "outputs": [
+        "1aba745802e482b7c1d5d4194c78d598ad2a680076a25a157479a036176ffcd1.wav"
+      ],
+      "costUsd": 0.00124
+    },
+    "a-propaganda-briefing/line:l2": {
+      "take": 0,
+      "key": "5c08b6e9a4238b8424c25ca912cf4e052f6d86081e9e2b53957c87cf9c70e4d1",
+      "adapter": "google/flash-tts-3.8@2",
+      "model": "gemini-3.8-flash-tts",
+      "outputs": [
+        "75becf5d343da1196515cb7347a4e2067a9a4c3c05ec3549cbcf23b978c179d1.wav"
+      ],
+      "costUsd": 0.0020725
+    },
+    "a-propaganda-briefing/line:l3": {
+      "take": 2,
+      "key": "371362d6f279aa88143d24eb256292a84a8afa07cba2a1ad8e9d70f699579efa",
+      "adapter": "google/flash-tts-3.8@2",
+      "model": "gemini-3.8-flash-tts",
+      "outputs": [
+        "5c6c4eaadda7183606c5927dac8c51a432642ab66366eab31626457d93d3cc05.wav"
+      ],
+      "costUsd": 0.002289
+    },
+    "a-propaganda-briefing/line:l4": {
+      "take": 2,
+      "key": "e4f7f266816fadd6145ea7984e0adefbe26b96b03a0aa4c376f44d4e56e504c2",
+      "adapter": "google/flash-tts-3.8@2",
+      "model": "gemini-3.8-flash-tts",
+      "outputs": [
+        "d4f2f21350ec651bc7e8b3379bdcf345ed368fa6f05556e038daa38ad2af01d6.wav"
+      ],
+      "costUsd": 0.0019165
+    },
+    "a-propaganda-briefing/line:l5": {
+      "take": 1,
+      "key": "a134bcec3ace717173901c8cc0adb8ba0b5941a9362451c7bfea83be591a4e4d",
+      "adapter": "google/flash-tts-3.8@2",
+      "model": "gemini-3.8-flash-tts",
+      "outputs": [
+        "7f8e91240ef89fe1d54bcda6b101ef15e8c69c52f7e6386e3fb9afd61bca9243.wav"
+      ],
+      "costUsd": 0.0022075
+    },
+    "a-propaganda-briefing/music": {
+      "take": 1,
+      "key": "2284cff00d0593096201ec55e11b78643766d4facc26041d31e3f1cb38d3f006",
+      "adapter": "google/lyria@1",
+      "model": "lyria-3-clip-preview",
+      "outputs": [
+        "7ab90d691411bc346ce33886300ce8f700fe850d88d40f715fba4d913d9bba43.mp3"
+      ],
+      "costUsd": 0.04
+    },
+    "a-propaganda-briefing/video:s1": {
+      "take": 0,
+      "key": "7fdcafb59aa3353fd0afad57df00391087b009e61c14370c1a238335b2181d1a",
+      "adapter": "google/omni-flash-1.2-talking@1",
+      "model": "gemini-omni-1.2-flash",
+      "outputs": [
+        "872fcb90c1ff4ba3a97991051b9aa956324ed9481fb33596a76f9e6f3cb1b04e.mp4",
+        "ecb7a998c46e7fd239cc0abe82cc5a64a917cb68baf4ddb947258c21e868f82b.wav"
+      ],
+      "costUsd": 0.565251
+    },
+    "a-propaganda-briefing/video:s2": {
+      "take": 0,
+      "key": "a1289a01ea73f5a7d9054c80dd02bcda5972284d94b5c6c33cbdb6b93d622b86",
+      "adapter": "google/omni-flash-1.2-talking@1",
+      "model": "gemini-omni-1.2-flash",
+      "outputs": [
+        "45f8a78d68675dc5060f9e5ed8e4e9ca9e393a56616ae8ffec0665cbd6a8a93e.mp4",
+        "938a2e9d83d86d0cd465d62cfd89765cf028129bdb1b821398775045c8a718a5.wav"
+      ],
+      "costUsd": 0.771099
+    },
+    "a-propaganda-briefing/video:s3": {
+      "take": 0,
+      "key": "c1668bfd274b6e6e49bef3304e3a8d92ffb4c765ffe84a4ecaca24e7babf6f60",
+      "adapter": "google/omni-flash-1.2-talking@1",
+      "model": "gemini-omni-1.2-flash",
+      "outputs": [
+        "4eb49f0c2105c44eba7880f87c8fd2c3c47846a03e55075f9a77306e5af6eafb.mp4",
+        "149b0117fe7af5f4c6e690bd67b443cf0dda6ba6ff4a6012f8ced29bdd08304e.wav"
+      ],
+      "costUsd": 0.939393
+    },
+    "a-propaganda-briefing/video:s4": {
+      "take": 0,
+      "key": "2917d988fe3a5fa3d7045c7767f9720915859af4f9b021ce37fc95cf0dee1881",
+      "adapter": "google/omni-flash-1.2-talking@1",
+      "model": "gemini-omni-1.2-flash",
+      "outputs": [
+        "3b2c9a9a3df240977ac5c2b5959f1e3e8938efb570255939a656f875b0265a86.mp4",
+        "f8a7fda9fe814b56669a8fe41541010dc55ec14dcc0d2a73081857236eab2f81.wav"
+      ],
+      "costUsd": 0.774489
+    },
+    "a-propaganda-briefing/video:s5": {
+      "take": 0,
+      "key": "a93889113d739071b9a0eb7dc13a6850f23fb02ff73ded14d26f05ad2225440d",
+      "adapter": "google/omni-flash-1.2-talking@1",
+      "model": "gemini-omni-1.2-flash",
+      "outputs": [
+        "ca0332a703839ecde5d99177c3fbc8c035950c222687701cb4ee968e62c29794.mp4",
+        "0d7705c19cc53cccd89f2b8f69f1031a77c63e2c86a88fac42ee718fc9a97813.wav"
+      ],
+      "costUsd": 0.7966305
+    },
+    "cast:aldric-vane": {
+      "take": 1,
+      "key": "43e5b8b6716d1e7447f161f70eff60d4a49eb98a08381536f3697a05fb14ff11",
+      "adapter": "google/nano-banana-2.1@2",
+      "model": "gemini-nano-banana-2.1",
+      "outputs": [
+        "a45e35ede6152b1c725281e7b5cef17eccf8427983e89df5e0e1801fc7c9f050.jpg"
+      ],
+      "costUsd": 0.072999
+    },
+    "set:war-room": {
+      "take": 0,
+      "key": "8dd4a379c4350261e8f0cb2efbccdac07a3af7dac1ee916d34f75c2c60dcf315",
+      "adapter": "google/nano-banana-2.1@2",
+      "model": "gemini-nano-banana-2.1",
+      "outputs": [
+        "5ad67420461ca1e7f42800048d8876dd300b12b8c4288eb60dd159ec9c39b815.jpg"
+      ],
+      "costUsd": 0.082914
+    }
+  }
+}

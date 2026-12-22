@@ -1,0 +1,25 @@
+# reelwright LoRA trainer: ostris/ai-toolkit (MIT) on AMD ROCm (tested target: Strix Halo, gfx1151).
+# Spike image (2026-11-14): one-shot training jobs, no server. torch comes from the ROCm base image and is
+# pinned with a constraints file so no requirement can replace it.
+# Build:  podman build -t reelwright-ai-toolkit:1 .
+# Run:    podman run --rm --device /dev/kfd --device /dev/dri --group-add keep-groups --security-opt seccomp=unconfined \
+#           -v $HOME/.cache/huggingface:/root/.cache/huggingface -v $HOME/reelwright/lora-spike:/work \
+#           reelwright-ai-toolkit:1 python3 /opt/ai-toolkit/run.py /work/train.yaml
+FROM docker.io/rocm/pytorch:rocm10.1.0_ubuntu24.04_py3.12_pytorch_release_2.14.0
+
+RUN apt-get update && apt-get install -y --no-install-recommends git libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
+
+ARG AITK_REF=d6a18ad72da9abca3ffb67ea8e42c25764eee61a
+RUN git clone https://github.com/ostris/ai-toolkit /opt/ai-toolkit && cd /opt/ai-toolkit && git checkout ${AITK_REF}
+
+# Upstream requirements minus torchcodec (video models only); torch, torchvision, torchaudio and triton stay the
+# base image's. torchao and bitsandbytes go in with --no-deps (they would otherwise pull a CUDA torch); both
+# import and run on gfx1151.
+RUN pip freeze | grep -i -E '^(torch|torchvision|torchaudio|triton)==' > /tmp/constraints.txt; \
+    cd /opt/ai-toolkit && grep -v -i -E '^(torchao|torchcodec|bitsandbytes|-r)' requirements_base.txt > /tmp/req.txt && \
+    pip install --no-cache-dir -c /tmp/constraints.txt -r /tmp/req.txt scipy==1.12.0
+RUN pip install --no-cache-dir --no-deps torchao==0.10.0 bitsandbytes==0.50.2
+
+COPY shims /opt/reelwright/shims
+ENV PYTHONPATH=/opt/reelwright/shims MIOPEN_FIND_MODE=FAST MIOPEN_LOG_LEVEL=1 HF_HUB_ENABLE_HF_TRANSFER=0 PYTHONUNBUFFERED=1
+WORKDIR /opt/ai-toolkit

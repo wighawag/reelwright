@@ -1,0 +1,18 @@
+id: fmv-1995
+# Local edit vs ../arts: no "green screen" and no "actors" here. Z-Image-Turbo draws what the prompt names, so those words put a green
+# screen, a camera and extra people into the sheets.
+era: "1995 PC strategy game full-motion-video mission briefing, shot on Betacam on a cheap practical period set"
+promptPrefix: "Sincere, low-budget 1990s FMV production still, played completely straight."
+visual:
+  palette: ["#1f3a8a", "#c9a227", "#6b1d1d", "#e9dcc0"]
+  lighting: "flat frontal key light, hot highlights on armour, soft fill"
+  lens: "35mm-equivalent broadcast zoom lens, moderate depth of field"
+  composition: "subject centred, the war-room map table and banners behind"
+  medium: "Betacam SP video, slightly soft, saturated primaries"
+negative: ["modern cinematic colour grading", "anamorphic lens flare", "text", "watermark", "subtitles"]
+look:
+  preset: fmv-1995
+  params: { grain: 0.2, chromaBleed: 0.45, softness: 0.35, saturation: 1.15, aspect: "4:3-pillarbox" }
+audio:
+  roomTone: "small television studio, faint air conditioning hum"
+  musicStyle: "1990s synth-orchestra with bold brass and timpani, heroic and slightly cheesy"

@@ -1,0 +1,37 @@
+# Cutscenes for "arts", an RTS. Scene A: a Realm propaganda briefing in 1990s FMV style.
+# Scene B: intercepted footage from the orc side. See README.md.
+name: arts-cutscenes
+
+delivery:
+  resolution: 1280x720
+  fps: 24
+  webm: { video: av1, targetKbps: 1200, audioKbps: 96 }
+  mp4: { targetKbps: 1800, audioKbps: 128 }
+  loudness: { integratedLufs: -16, truePeakDb: -1 }
+  subtitles: [en]
+
+adapters:
+  image: google/nano-banana-2.1
+  video.talking: local/longcat-avatar-1.5
+  video.motion: google/omni-flash-1.1
+  tts: google/flash-tts-3.8
+  music: google/lyria
+  llm: google/gemini-3.8-flash
+
+adapterOptions:
+  local/longcat-avatar-1.5:
+    pollMs: 15000
+    # From `reel adapters --check`; part of every talking-shot key, so a model change regenerates them.
+    workerIdentity: "LongCat-Video-Avatar-1.5@3d420ed2e9078f8d@6b3f4b8582a8@rocm-2"
+    # 480p renders about 4x faster on shyrka; assembly upscales to the 720p delivery.
+    resolution: 480p
+
+workers:
+  # shyrka opens 8080-8099 on eno1 (LAN); the worker publishes on the LAN IPv4 address only.
+  longcat: { url: "http://shyrka.local:8090" }
+
+budget:
+  perRunUsd: 15
+  takes: { cast.sheet: 3, set.sheet: 2, tts: 2, keyframe: 2, video: 2, music: 2 }
+
+licencePolicy: clean

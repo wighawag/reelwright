@@ -1,0 +1,155 @@
+{
+  "schema": "reelwright/lock@1",
+  "picks": {
+    "a-propaganda-briefing/keyframe:s1": {
+      "take": 1,
+      "key": "5e24e2c9b739bf94321902746328d2e32b4174f4c66cc724771e6ca03d772c51",
+      "adapter": "local/flux3-klein@1",
+      "model": "flux3-klein@flux3-image-klein-Q8_0.gguf@sd.cpp-9d3b8db48266",
+      "outputs": [
+        "f8d8288385aa4423c20f1f0b9e8c8d79e2a13780db39c000dcfadba299e5125b.png"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/keyframe:s2": {
+      "take": 1,
+      "key": "c2e1d43994cab1085b9fde1f47d84828ceae160f307fc4c5333c6c1a8b690c12",
+      "adapter": "local/flux3-klein@1",
+      "model": "flux3-klein@flux3-image-klein-Q8_0.gguf@sd.cpp-9d3b8db48266",
+      "outputs": [
+        "76e8cb79ca7f134187a37cd8cb709e100902f3b3d81f43f3b74534ebced440ce.png"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/keyframe:s3": {
+      "take": 1,
+      "key": "def86029e11fac960aa463825dd2987cbee5172be786520e38c223afcd21ba50",
+      "adapter": "local/flux3-klein@1",
+      "model": "flux3-klein@flux3-image-klein-Q8_0.gguf@sd.cpp-9d3b8db48266",
+      "outputs": [
+        "11170152814036210911ead8b989b88250415be1b17a93550383f60ee9b572fe.png"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/keyframe:s4": {
+      "take": 1,
+      "key": "48a5ba39ba831994f0cf9e4cd40bade5ab575f01140783973878a45f58f2217f",
+      "adapter": "local/flux3-klein@1",
+      "model": "flux3-klein@flux3-image-klein-Q8_0.gguf@sd.cpp-9d3b8db48266",
+      "outputs": [
+        "989fe87376f02c7856917bdfdd0a7e7625c48ddf01dd459a9b2dbccd838b58a0.png"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/keyframe:s5": {
+      "take": 2,
+      "key": "e6377a96117e2a0f0acb3022730207a1ab8067ba9793a6d19d91a12a11aa3f75",
+      "adapter": "local/flux3-klein@1",
+      "model": "flux3-klein@flux3-image-klein-Q8_0.gguf@sd.cpp-9d3b8db48266",
+      "outputs": [
+        "a72b6ebcfa109bce0644f8ef2303138e3213c7925fcb872c2c99f2a70097bd64.png"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/keyframe:s6": {
+      "take": 1,
+      "key": "22f5bafd5bf31241638c67280213183740b31dd23b1310b398f63f550c2b7361",
+      "adapter": "local/flux3-klein@1",
+      "model": "flux3-klein@flux3-image-klein-Q8_0.gguf@sd.cpp-9d3b8db48266",
+      "outputs": [
+        "0c9f0302824cd6bcdc229cb23a4cfe4de7829dc23f6c722d18e4d84e9e4f2960.png"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/keyframe:s7": {
+      "take": 1,
+      "key": "e477fe11c98ae0e15dcdfa95e0199c44161a97c0078703bd8843b7e534a16d78",
+      "adapter": "local/flux3-klein@1",
+      "model": "flux3-klein@flux3-image-klein-Q8_0.gguf@sd.cpp-9d3b8db48266",
+      "outputs": [
+        "75000b3e019afb39f4e700cc87eb2b97d25005f4b6814109951a100492ed51ef.png"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/line:l1": {
+      "take": 0,
+      "key": "ea8f501f6e0ce7cf1c655d8ec6835c3394b7370f6ab846a026364a39713061cd",
+      "adapter": "local/qwen3-tts@1",
+      "model": "Qwen3-TTS-12Hz-1.7B (clone)@localhost/reelwright-qwen-tts:1",
+      "outputs": [
+        "752f025c1078b649bd9690f39c5bb648b244f264d690a374d1a83f690c6d23eb.wav"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/line:l2": {
+      "take": 0,
+      "key": "e6d658e5c5912cee1fe2997812071dd06c389a279df22f44e35f2f3330d4a176",
+      "adapter": "local/qwen3-tts@1",
+      "model": "Qwen3-TTS-12Hz-1.7B (clone)@localhost/reelwright-qwen-tts:1",
+      "outputs": [
+        "3502cbbf6f7b67a9d9ccb1ae5bc48c0e2e16100aa0c320f1a5b08d6f75cd5c3e.wav"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/line:l3": {
+      "take": 0,
+      "key": "0fb3ed7d556d75693713de037e4fb0745254a224214d617a7aedd8c33cce7a9a",
+      "adapter": "local/qwen3-tts@1",
+      "model": "Qwen3-TTS-12Hz-1.7B (clone)@localhost/reelwright-qwen-tts:1",
+      "outputs": [
+        "c74d0ad79bcf93ba794c1f17a6dfa83dfd9ad9a391e4bc4b133b69978df5ac9e.wav"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/line:l4": {
+      "take": 0,
+      "key": "fa453395300b11fbdcba9ee34c6c70aa87a8b8d6eb55d18b9ef7eb1a28307d09",
+      "adapter": "local/qwen3-tts@1",
+      "model": "Qwen3-TTS-12Hz-1.7B (clone)@localhost/reelwright-qwen-tts:1",
+      "outputs": [
+        "02381f8cb9a7133f954461cfd921dbac26de82f9c18ed7a261d137b4f1e32c3a.wav"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/line:l5": {
+      "take": 0,
+      "key": "cbab88961f0a3a345171a00cf8b9a188d4f1bc22f61309123ac86ccdaaa328f0",
+      "adapter": "local/qwen3-tts@1",
+      "model": "Qwen3-TTS-12Hz-1.7B (clone)@localhost/reelwright-qwen-tts:1",
+      "outputs": [
+        "0a50c64592da1bcbde30f12c61f212f6a180131a79c91c44d41c6f9202fcdf10.wav"
+      ],
+      "costUsd": 0
+    },
+    "a-propaganda-briefing/music": {
+      "take": 0,
+      "key": "6116565b16fca813dde59cc02feb732894d7921289f2fc7a33083fc6b999630b",
+      "adapter": "local/ace-step-1.5@1",
+      "model": "ACE-Step-1.5 turbo + 5Hz-lm-1.7B@localhost/reelwright-ace-step:1",
+      "outputs": [
+        "71f5e1a625d9a86ca135ceac6da4d49bec34b91a4a4ce6b1ad659205f5fc3e04.wav"
+      ],
+      "costUsd": 0
+    },
+    "cast:aldric-vane": {
+      "take": 1,
+      "key": "d7fc6f4db413d4d0411d5d2b063cfd7bdd550557125ed4cc21337e0082970438",
+      "adapter": "local/flux3-klein@1",
+      "model": "flux3-klein@flux3-image-klein-Q8_0.gguf@sd.cpp-9d3b8db48266",
+      "outputs": [
+        "5b92b6bccd54b503482d9d5038390a8f06f4135791fa95f17578011a5d5ab618.png"
+      ],
+      "costUsd": 0
+    },
+    "set:war-room": {
+      "take": 1,
+      "key": "e205fec75fc1a31e20316662e4a8dd7183225a7dbd6e04d047631a22e3a404b8",
+      "adapter": "local/flux3-klein@1",
+      "model": "flux3-klein@flux3-image-klein-Q8_0.gguf@sd.cpp-9d3b8db48266",
+      "outputs": [
+        "28b6505021795a7c123c709b97ecd9b9d84c02e139ff8ac5b9bb64c05560107a.png"
+      ],
+      "costUsd": 0
+    }
+  }
+}

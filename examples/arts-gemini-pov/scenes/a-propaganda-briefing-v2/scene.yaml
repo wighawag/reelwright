@@ -1,0 +1,87 @@
+id: a-propaganda-briefing-v2
+title: "Briefing: The Greywater Frontier (v2, the lie)"
+style: fmv-1995
+set: war-room
+cast: [aldric-vane]
+# Version 2 of scene A (version 1, the sincere briefing, is ../a-propaganda-briefing and stays as it was). Same
+# camera and the same keyframe; new text, written as propaganda: Aldric flatters the Commander, casts the survey
+# party as innocents and the orcs as beasts, claims the Realm only ever offered peace, and lets the real motive (the
+# gold vein) slip once before correcting himself. He assumes the player already believes the orcs are evil. The
+# truth is only shown later, in the orc campaign (../b-intercepted-footage), so the slip is the one hint here.
+lines:
+  - id: l1
+    speaker: aldric-vane
+    text: "Commander. Thank you for coming. You, of all people, know what this Realm has survived. Please, stand at ease."
+    # Same direction as version 1: it is part of the keyframe prompt, so the picked keyframe is reused. The new
+    # acting for this line is in s1's videoPromptExtra.
+    direction: "warm, welcoming, a small smile"
+  - id: l2
+    speaker: aldric-vane
+    text: "Three days ago our survey wagons reached the Greywater. Peaceful men, Commander. Surveyors. Carrying nothing but maps."
+    direction: "confiding, wounded innocence, as if the injustice still hurts"
+  - id: l3
+    speaker: aldric-vane
+    text: "And the orcs fell on them. Butchered them. They hide behind their own young, and burn whatever they cannot steal."
+    direction: "the smile gone, rising to open contempt and anger"
+  - id: l4
+    speaker: aldric-vane
+    text: "We never wanted this. Again and again we offered them peace, and every time they answered with fire."
+    direction: "heartfelt and pained, a performed catch in the voice, close to tears"
+  - id: l5
+    speaker: aldric-vane
+    # Shortened (2026-11-13): with "Protect the settlers." the line needed about 11 s and the 10 s extension turn
+    # (the chain's last 10 of Omni's 30 s) cut it off at "who stood".
+    text: "Take your company north. Secure the vein... the settlers. History will remember who stood for decency."
+    direction: "rousing, a half-beat too eager on 'the vein', catches himself and softens, then a proud, solemn finish"
+# One fixed camera, the player's own eyes, as in version 1, in two Omni extension chains. These lines are longer
+# (Flash TTS takes of 9.7 to 11.1 s; Omni speaks them in roughly 8.5 to 10 s), so the chains split differently:
+# s1 + s2 (11 + 10 s), then s3 starts on the frame where s2 is cut and s4, s5 extend it (10 + 10 + 10 s, Omni's
+# 30 s cap). The join falls where his smile drops. clipS on the chain heads: version 1's heads asked for the length
+# rule (TTS line x 1.15 + 1 s), Omni spoke faster and left about 3 s of silence that a chain cannot trim.
+shots:
+  - id: s1
+    kind: talking
+    continuity: keyframe
+    clipS: 11
+    line: l1
+    framing: "medium, from the eye level of a person standing at the near side of the map table"
+    camera: static
+    # action and promptExtra identical to version 1 (they are in the keyframe prompt).
+    action: "standing upright a full step behind the far side of the map table, both gloved hands resting on its far edge; he smiles warmly and opens his right hand towards the camera in welcome, palm up, then lets it settle back on the table"
+    promptExtra: "The camera is the eyes of the Commander, who stands at the near side of the table looking across it at him: the table is between him and the camera, and he stands behind it on the floor, not in it. Framed from the waist up with clear space on both sides of him for his arms; the near edge of the painted map table runs along the bottom of the frame, with its carved wooden markers, a heavy gold marker and a cluster of small black orc figurines on the map near the river; the table legs are out of frame. Behind him there is only bare floor and the back wall with its banners: no second table."
+    videoPromptExtra: "His warmth is calculated flattery: on 'You, of all people' he tilts his head towards the camera with a knowing, conspiratorial look and a slight bow, as if sharing a bond. One continuous take: no cuts, no transitions, no second shot; the camera stays on the same framing."
+  - id: s2
+    kind: talking
+    continuity: extend
+    line: l2
+    framing: "medium, from the eye level of a person standing at the near side of the map table"
+    camera: static
+    action: "he leans in over the table, voice lowered, wounded; on 'reached the Greywater' he taps the river on the map with one gloved finger; on 'Carrying nothing but maps' he lifts both open palms towards the camera, a show of innocence"
+    videoPromptExtra: "One continuous take: no cuts, no transitions, no second shot; the camera stays on the same framing."
+  - id: s3
+    kind: talking
+    continuity: cut-frame
+    clipS: 10
+    line: l3
+    framing: "medium, from the eye level of a person standing at the near side of the map table"
+    camera: static
+    action: "the smile drops and his face hardens with contempt; on 'the orcs' he jabs a finger at the small cluster of black orc figurines in the middle of the map; his voice rises, and on 'burn' he raises his gloved right fist and brings it down hard on the table right beside them, so the thud is heard"
+    videoPromptExtra: "One continuous take: no cuts, no transitions, no second shot; the camera stays on the same framing."
+  - id: s4
+    kind: talking
+    continuity: extend
+    line: l4
+    framing: "medium, from the eye level of a person standing at the near side of the map table"
+    camera: static
+    action: "he steps back from the table, lays his right hand flat on his chest over the gold sunburst and slowly shakes his head, eyes glistening; his voice catches on 'peace'"
+    videoPromptExtra: "One continuous take: no cuts, no transitions, no second shot; the camera stays on the same framing."
+  - id: s5
+    kind: talking
+    continuity: extend
+    line: l5
+    framing: "medium, from the eye level of a person standing at the near side of the map table"
+    camera: static
+    action: "he draws himself up to his full height; on 'Take your company north' he points firmly at the far, northern edge of the map; on 'Secure the vein' his eyes light up a little too eagerly, then he catches himself, a flicker of a pause, and corrects to 'the settlers' in a softer voice; on 'who stood for decency' he looks straight into the camera and gives one slow, firm nod"
+    videoPromptExtra: "One continuous take: no cuts, no transitions, no second shot; the camera stays on the same framing."
+# No music (user, 2026-11-13): this briefing plays better without it. A score belongs in a different kind of scene,
+# e.g. a Command & Conquer style mission briefing with intel footage and a report under it.

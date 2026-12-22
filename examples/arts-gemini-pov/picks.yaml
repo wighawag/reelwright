@@ -1,0 +1,102 @@
+# Written by `reel pick`. Each entry binds a node to one take by asset key.
+picks:
+  a-propaganda-briefing-v2/keyframe:s1:
+    take: 2
+    key: 41051e679e83ac40c2d006dd008ca5ca02f312fb8b68555100413d84d9df931b
+    pickedAt: 2026-11-13T08:39:30.606Z
+  a-propaganda-briefing-v2/line:l1:
+    take: 0
+    key: b866ed40dd4bf52091d60e7bf745cfe24a07578ae2480944c2db82a4dea1d971
+    pickedAt: 2026-11-13T08:40:10.250Z
+  a-propaganda-briefing-v2/line:l2:
+    take: 0
+    key: cfd8fb6614d72d1cb2fdf083943784c525529efa4092a6335d1dd69c0678938c
+    pickedAt: 2026-11-13T08:40:10.397Z
+  a-propaganda-briefing-v2/line:l3:
+    take: 0
+    key: 36c00d60b65b66e589224a4e8cd62ebb6f5d675215e77a480d96cdfbef11415e
+    pickedAt: 2026-11-13T08:40:10.549Z
+  a-propaganda-briefing-v2/line:l4:
+    take: 0
+    key: 601e35fc759f2e9f9233c5e405336a81b604a2ef776fc4677fe94b419e516038
+    pickedAt: 2026-11-13T08:40:10.698Z
+  a-propaganda-briefing-v2/line:l5:
+    take: 0
+    key: 959df08a98a040b9036591b2a68a921dc5010a4902e6d7d6075636262c55e150
+    pickedAt: 2026-11-13T09:45:56.340Z
+  a-propaganda-briefing-v2/video:s1:
+    take: 0
+    key: 431789996b1c2135ee02c61e65521262a27b0cbef339c29f4668220035cbc621
+    pickedAt: 2026-11-13T08:42:08.026Z
+  a-propaganda-briefing-v2/video:s2:
+    take: 0
+    key: 295d1f8828602f2d3b5d623aea119dbeff9fd4319ab12bba4932448544be29ff
+    pickedAt: 2026-11-13T08:44:24.816Z
+  a-propaganda-briefing-v2/video:s3:
+    take: 0
+    key: a821a30f442af6ef8949ad71a17877b803eab7c5ab3c9f23898a3f169154ebc4
+    pickedAt: 2026-11-13T08:45:56.481Z
+  a-propaganda-briefing-v2/video:s4:
+    take: 0
+    key: 22e89ccd90a437dce8f975fb7b7ee4a045c224c8e48d01a3bfb5de9189abc8ca
+    pickedAt: 2026-11-13T08:48:37.875Z
+  a-propaganda-briefing-v2/video:s5:
+    take: 0
+    key: e6e3242e6435f19ea4e276769222aeab49bc8e12e2c21ac202801bb089fb6b67
+    pickedAt: 2026-11-13T09:48:13.383Z
+  a-propaganda-briefing/keyframe:s1:
+    take: 2
+    key: 41051e679e83ac40c2d006dd008ca5ca02f312fb8b68555100413d84d9df931b
+    pickedAt: 2026-11-13T05:02:57.432Z
+  a-propaganda-briefing/line:l1:
+    take: 1
+    key: 44c11c7ebe847c9b7498068fdd9a70343269b5af19cf4f0de30d14208d997d98
+    pickedAt: 2026-11-13T04:10:05.627Z
+  a-propaganda-briefing/line:l2:
+    take: 0
+    key: 5c08b6e9a4238b8424c25ca912cf4e052f6d86081e9e2b53957c87cf9c70e4d1
+    pickedAt: 2026-11-13T04:10:05.791Z
+  a-propaganda-briefing/line:l3:
+    take: 2
+    key: 371362d6f279aa88143d24eb256292a84a8afa07cba2a1ad8e9d70f699579efa
+    pickedAt: 2026-11-13T04:10:05.935Z
+  a-propaganda-briefing/line:l4:
+    take: 2
+    key: e4f7f266816fadd6145ea7984e0adefbe26b96b03a0aa4c376f44d4e56e504c2
+    pickedAt: 2026-11-13T04:10:06.072Z
+  a-propaganda-briefing/line:l5:
+    take: 1
+    key: a134bcec3ace717173901c8cc0adb8ba0b5941a9362451c7bfea83be591a4e4d
+    pickedAt: 2026-11-13T04:10:06.211Z
+  a-propaganda-briefing/music:
+    take: 1
+    key: 2284cff00d0593096201ec55e11b78643766d4facc26041d31e3f1cb38d3f006
+    pickedAt: 2026-11-13T04:10:06.352Z
+  a-propaganda-briefing/video:s1:
+    take: 0
+    key: 7fdcafb59aa3353fd0afad57df00391087b009e61c14370c1a238335b2181d1a
+    pickedAt: 2026-11-13T05:29:17.674Z
+  a-propaganda-briefing/video:s2:
+    take: 0
+    key: a1289a01ea73f5a7d9054c80dd02bcda5972284d94b5c6c33cbdb6b93d622b86
+    pickedAt: 2026-11-13T05:31:46.526Z
+  a-propaganda-briefing/video:s3:
+    take: 0
+    key: c1668bfd274b6e6e49bef3304e3a8d92ffb4c765ffe84a4ecaca24e7babf6f60
+    pickedAt: 2026-11-13T05:37:24.376Z
+  a-propaganda-briefing/video:s4:
+    take: 0
+    key: 2917d988fe3a5fa3d7045c7767f9720915859af4f9b021ce37fc95cf0dee1881
+    pickedAt: 2026-11-13T05:40:23.525Z
+  a-propaganda-briefing/video:s5:
+    take: 0
+    key: a93889113d739071b9a0eb7dc13a6850f23fb02ff73ded14d26f05ad2225440d
+    pickedAt: 2026-11-13T05:43:02.299Z
+  cast:aldric-vane:
+    take: 1
+    key: 43e5b8b6716d1e7447f161f70eff60d4a49eb98a08381536f3697a05fb14ff11
+    pickedAt: 2026-11-13T04:00:26.785Z
+  set:war-room:
+    take: 0
+    key: 8dd4a379c4350261e8f0cb2efbccdac07a3af7dac1ee916d34f75c2c60dcf315
+    pickedAt: 2026-11-13T04:00:26.917Z

@@ -1,0 +1,102 @@
+# Written by `reel pick`. Each entry binds a node to one take by asset key.
+picks:
+  a-propaganda-briefing/keyframe:s1:
+    take: 0
+    key: ed8a0d6ea8a583bc8328ff5f3e2b4b751698b80d89e08a69457e3e9cd38afca8
+    pickedAt: 2026-10-30T06:10:19.956Z
+  a-propaganda-briefing/keyframe:s2:
+    take: 1
+    key: c845841c2d25255d59683091a22a98d08dcea073b169af92bac606018cc21691
+    pickedAt: 2026-10-30T06:10:20.549Z
+  a-propaganda-briefing/keyframe:s3:
+    take: 0
+    key: 97dcb96e6baf474595327a512f3ccba2741795ca84ac60f7c7bdbe2fd88f90cf
+    pickedAt: 2026-10-30T06:10:21.152Z
+  a-propaganda-briefing/keyframe:s4:
+    take: 1
+    key: bfe44a2b7231d303cc744f4b4993d40d0b7286a636c4151f444f9cdad14f50f3
+    pickedAt: 2026-10-30T06:10:21.783Z
+  a-propaganda-briefing/keyframe:s5:
+    take: 1
+    key: 019516430128a7c94c924fd8768246495e1085c96e19785390a66447a7c0fa12
+    pickedAt: 2026-10-30T08:24:26.034Z
+  a-propaganda-briefing/keyframe:s6:
+    take: 1
+    key: 2fc843be50e8f29208d8b0afcfc93ea16f12db2f5b2aa77d68dc765e931b3973
+    pickedAt: 2026-10-30T06:47:10.837Z
+  a-propaganda-briefing/keyframe:s7:
+    take: 0
+    key: 8e40671245365b2e5d05e5de3bece769fd535eb11f44ceaad0dca8a58671842f
+    pickedAt: 2026-10-30T06:10:23.604Z
+  a-propaganda-briefing/line:l1:
+    take: 0
+    key: 7772bf54bef784e0f5d53f9620cde4db95f856da1957aeb09b9c9d2c5c06eb9c
+    pickedAt: 2026-10-29T14:14:15.492Z
+  a-propaganda-briefing/line:l2:
+    take: 0
+    key: 5c08b6e9a4238b8424c25ca912cf4e052f6d86081e9e2b53957c87cf9c70e4d1
+    pickedAt: 2026-10-29T17:36:08.335Z
+  a-propaganda-briefing/line:l3:
+    take: 1
+    key: c98f7cc717e54516c9d9264286fbbb789d0f586a6f6bc290e4e35bc66cb226b4
+    pickedAt: 2026-10-29T17:36:08.856Z
+  a-propaganda-briefing/line:l4:
+    take: 0
+    key: a1b93518983265079a63490f25e1c2b96df2daed3b1c0ad56181eb9598e3bf87
+    pickedAt: 2026-10-29T17:36:09.403Z
+  a-propaganda-briefing/line:l5:
+    take: 0
+    key: a3e49372852678841a9fcdc0bc934be7d220b55a3c285f45f4ef3f3be5bb7855
+    pickedAt: 2026-10-29T17:36:09.924Z
+  a-propaganda-briefing/music:
+    take: 1
+    key: a03077d63445e2fa9409b200e79cd4497be3a25ff672bdc70b74fdb985e3a696
+    pickedAt: 2026-10-29T17:36:13.221Z
+  a-propaganda-briefing/roughcut:
+    take: 0
+    key: 5f47c1b438fe2a5dd9c96ea57f8cc7629deaa1bda38957a0676eb7b0bf031e27
+    pickedAt: 2026-10-29T20:33:56.263Z
+  a-propaganda-briefing/video:s1:
+    take: 0
+    key: 5f77ea736925403c1fed1e25a2a5a633ef0171f8bc115df45f2b8b3268bdfb0c
+    pickedAt: 2026-10-30T09:24:10.513Z
+  a-propaganda-briefing/video:s2:
+    take: 0
+    key: 0d68a5d4f4be600650247549872cb30cd9674fe2d594de720532a9c5755d1ea4
+    pickedAt: 2026-10-30T09:24:11.166Z
+  a-propaganda-briefing/video:s3:
+    take: 0
+    key: 67cbd4db20079d3c0c98f54eb83f1779a42b3b30234a6834c70ac0689ca83c09
+    pickedAt: 2026-10-30T06:41:32.976Z
+  a-propaganda-briefing/video:s4:
+    take: 0
+    key: 09e5db5684dd7c5791305d56f5442bc99a6491e21f833637b3c4746c203898dd
+    pickedAt: 2026-10-30T09:24:11.745Z
+  a-propaganda-briefing/video:s5:
+    take: 0
+    key: e04560b9b3fc391670d8b4bed0b8e0eda1ae23485e20e0d725e0e6edeb1e040f
+    pickedAt: 2026-10-30T09:24:12.356Z
+  a-propaganda-briefing/video:s6:
+    take: 1
+    key: bdd0106755c3d426949e701c56e8c149cecb3e7f6e2dbd8306c8c40508db43ee
+    pickedAt: 2026-10-30T06:53:05.510Z
+  a-propaganda-briefing/video:s7:
+    take: 0
+    key: 0570481f73bf3f6477af12a10184ea9292b17a78fb8f7a7a889516c8b2c14bde
+    pickedAt: 2026-10-30T09:24:12.972Z
+  cast:aldric-vane:
+    take: 0
+    key: 9caebad775643ec2ec67af2a4e3d9182c13152ba3e2e373a7a5d5b21f6ef0cac
+    pickedAt: 2026-10-29T14:04:03.535Z
+  cast:mother-ushk:
+    take: 2
+    key: be779392adce433c567dde68106201d9bd6003ea52619dd16db1f5c77861f6ef
+    pickedAt: 2026-10-29T14:04:04.073Z
+  set:orc-village:
+    take: 1
+    key: 6dacba456adab8bce6548a2fe21fcb23cc4603e6e6abca7c19ed209a0db17eb0
+    pickedAt: 2026-10-29T14:04:04.608Z
+  set:war-room:
+    take: 0
+    key: 5b8169edb52c53284bcb467a621385ed73935dea679177191c05de58d0a644b2
+    pickedAt: 2026-10-30T06:00:09.758Z

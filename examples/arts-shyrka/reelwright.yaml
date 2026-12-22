@@ -1,0 +1,39 @@
+# The "arts" cutscenes made on shyrka only, no hosted API: stills with local/sdcpp-image (Z-Image-Turbo
+# for the cast and set sheets, FLUX.2 [klein] 4B for keyframes, references: the picked sheets), talking
+# shots with LongCat, motion shots with Wan2.2 I2V-A14B (local/wan22-i2v), dialogue with Qwen3-TTS
+# (local/qwen3-tts), music with ACE-Step 1.5 (local/ace-step-1.5). The inputs are copies of ../arts.
+# .reelwright/cache links to ../arts/.reelwright/cache (shared, content-addressed).
+# budget.perRunUsd: 0 makes any call that would cost money (every hosted adapter) skip instead of run.
+name: arts-cutscenes-shyrka
+
+delivery:
+  resolution: 1280x720
+  fps: 24
+  webm: { video: av1, targetKbps: 1200, audioKbps: 96 }
+  mp4: { targetKbps: 1800, audioKbps: 128 }
+  loudness: { integratedLufs: -16, truePeakDb: -1 }
+  subtitles: [en]
+
+adapters:
+  image: local/sdcpp-image
+  video.talking: local/longcat-avatar-1.5
+  video.motion: local/wan22-i2v
+  tts: local/qwen3-tts
+  music: local/ace-step-1.5
+
+adapterOptions:
+  local/longcat-avatar-1.5:
+    pollMs: 15000
+    workerIdentity: "LongCat-Video-Avatar-1.5@3d420ed2e9078f8d@6b3f4b8582a8@rocm-2"
+    resolution: 480p
+
+workers:
+  longcat: { url: "http://shyrka.local:8090" }
+  # ssh target for sd-cli; 'local' when reel itself runs on shyrka.
+  sdcpp: { url: "ssh://shyrka.local" }
+
+budget:
+  perRunUsd: 0
+  takes: { cast.sheet: 3, set.sheet: 2, tts: 2, keyframe: 3, video: 1, music: 2 }
+
+licencePolicy: clean

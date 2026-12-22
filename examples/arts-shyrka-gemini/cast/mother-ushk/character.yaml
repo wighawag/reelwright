@@ -1,0 +1,14 @@
+id: mother-ushk
+name: Mother Ushk
+description: >
+  An elderly female orc: grey-green weathered skin, a broad face, two short worn tusks, deep-set amber eyes,
+  long white hair in thick braids threaded with small rings of raw gold, a heavy hand-woven ochre shawl over a
+  leather work apron, dust of the mine on her hands. Calm, dignified, unafraid.
+sheet:
+  views: [front, three-quarter right, right profile, close-up calm, close-up speaking]
+voice:
+  mode: design
+  description: "a low, calm, slightly gravelly elderly female voice with gentle authority, slow and measured"
+  direction: "quiet, patient, explaining to a stranger"
+  gender: female
+  language: en-GB

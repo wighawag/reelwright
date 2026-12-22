@@ -1,0 +1,31 @@
+# reelwright worker: LongCat-Video-Avatar 1.5 (MIT) on NVIDIA CUDA (80 GB-class GPU: H100, A100 80 GB, RTX Pro 6000 96 GB).
+# Same server, runner and job API as the ROCm Containerfile; real FlashAttention-2, no ROCm workarounds.
+# Upstream's tested stack: torch 2.6.0 + CUDA 12.4, flash-attn 2.7.4.post1 (prebuilt wheel, no compile).
+# Build:  podman build -f Containerfile.cuda -t reelwright-longcat-avatar:1-cuda .
+# Run:    see RUNBOOK-cuda.md (weights on a persistent volume at /models, port reached over an SSH tunnel only).
+#         podman run -d --name reelwright-longcat --device nvidia.com/gpu=all -p 127.0.0.1:7860:7860 \
+#           -v /models:/models:ro -v /work:/work reelwright-longcat-avatar:1-cuda
+FROM docker.io/pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg git libsndfile1 openssh-server && rm -rf /var/lib/apt/lists/*
+
+ARG LONGCAT_REF=6b3f4b8582a8bc3f20f795735f5383716c4ba794
+RUN git clone https://github.com/meituan-longcat/LongCat-Video /opt/LongCat-Video && cd /opt/LongCat-Video && git checkout ${LONGCAT_REF}
+
+# Upstream pins (requirements.txt + requirements_avatar.txt) minus streamlit/serving extras; torch comes from the base image.
+RUN pip install --no-cache-dir \
+      "https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl" \
+      numpy==1.26.4 transformers==4.41.0 loguru==0.7.2 diffusers==0.35.1 einops==0.8.0 ftfy==6.2.0 psutil==6.0.0 av==12.0.0 \
+      opencv-python-headless==4.9.0.80 imageio==2.37.0 imageio-ffmpeg==0.6.0 scikit-learn==1.6.1 scikit-image==0.25.2 scipy==1.15.3 \
+      soundfile==0.13.1 soxr==0.5.0.post1 librosa==0.11.0 sympy==1.13.1 audio-separator==0.30.2 pyloudnorm==0.1.1 onnx==1.18.0 \
+      onnxruntime-gpu==1.20.1 accelerate
+
+COPY patch_longcat.py server.py runner.py /opt/reelwright/
+RUN python3 /opt/reelwright/patch_longcat.py /opt/LongCat-Video --cuda
+
+# No shims on PYTHONPATH: the real flash_attn package is used. LONGCAT_MERGE_LORA folds the distillation LoRA
+# into the weights once at load (exact up to bf16 rounding; see docs/research/longcat-rocm-2026-10-29.md).
+# REELWRIGHT_BUILD is part of the worker identity (and so of talking-shot cache keys): bump it when outputs change.
+ENV REELWRIGHT_BUILD=cuda-1 MODELS_DIR=/models WORK_DIR=/work PORT=7860 LONGCAT_REF=${LONGCAT_REF} LONGCAT_MERGE_LORA=1
+EXPOSE 7860
+CMD ["python3", "/opt/reelwright/server.py"]

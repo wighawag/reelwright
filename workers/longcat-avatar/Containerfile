@@ -1,0 +1,29 @@
+# reelwright worker: LongCat-Video-Avatar 1.5 (MIT) on AMD ROCm (tested target: Strix Halo, gfx1151).
+# Build:  podman build -t reelwright-longcat-avatar:2 .
+# Run (publish on the LAN IPv4 address only: with no host IP, rootless pasta also listens on IPv6
+# and on the tailnet, accepts connections it cannot deliver, and IPv6 clients hang):
+#         podman run -d --name reelwright-longcat -p <LAN IP>:8090:7860 \
+#           --device /dev/kfd --device /dev/dri --group-add keep-groups --security-opt seccomp=unconfined \
+#           -v $HOME/reelwright/models:/models:ro -v $HOME/reelwright/work:/work reelwright-longcat-avatar:2
+FROM docker.io/rocm/pytorch:rocm10.1.0_ubuntu24.04_py3.12_pytorch_release_2.14.0
+
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg git libsndfile1 && rm -rf /var/lib/apt/lists/*
+
+ARG LONGCAT_REF=6b3f4b8582a8bc3f20f795735f5383716c4ba794
+RUN git clone https://github.com/meituan-longcat/LongCat-Video /opt/LongCat-Video && cd /opt/LongCat-Video && git checkout ${LONGCAT_REF}
+
+# Upstream pins minus CUDA-only packages (torch comes from the ROCm base image; flash-attn is replaced by SDPA).
+RUN pip install --no-cache-dir \
+      "numpy<2" transformers==4.41.0 loguru diffusers==0.35.1 einops ftfy psutil av opencv-python-headless imageio imageio-ffmpeg \
+      scikit-learn scikit-image scipy soundfile soxr librosa sympy audio-separator==0.30.2 pyloudnorm onnx onnxruntime
+
+COPY patch_longcat.py server.py runner.py /opt/reelwright/
+COPY shims /opt/reelwright/shims
+RUN python3 /opt/reelwright/patch_longcat.py /opt/LongCat-Video
+
+# LONGCAT_ATTN=triton: large self-attention through shims/fast_attn.py (2.2x faster than SDPA here);
+# LONGCAT_MERGE_LORA=1: fold the distillation LoRA into the weights once; LONGCAT_FUSE=1: fused norm/RoPE kernels. Measurements: docs/research/longcat-rocm-2026-10-29.md.
+# REELWRIGHT_BUILD is part of the worker identity (and so of talking-shot cache keys): bump it when outputs change.
+ENV REELWRIGHT_BUILD=rocm-2 PYTHONPATH=/opt/reelwright/shims LONGCAT_ATTN=triton LONGCAT_MERGE_LORA=1 LONGCAT_FUSE=1 MODELS_DIR=/models WORK_DIR=/work PORT=7860 LONGCAT_REF=${LONGCAT_REF}
+EXPOSE 7860
+CMD ["python3", "/opt/reelwright/server.py"]

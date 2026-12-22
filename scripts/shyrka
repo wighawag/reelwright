@@ -1,0 +1,223 @@
+#!/usr/bin/env bash
+# Drive shyrka (the GPU box) from telemaque: weights, the LongCat worker, memory.
+# The repo stays here; shyrka only executes (see the `shyrka` skill). Usage: scripts/shyrka help
+set -euo pipefail
+
+HOST="${SHYRKA_HOST:-shyrka.local}"          # ssh target, or `local` when run on shyrka itself
+# The worker publishes on the LAN IPv4 only (see Containerfile); by default, the address the host name resolves to.
+LAN_IP="${SHYRKA_LAN_IP:-$(getent ahostsv4 "${HOST#*@}" 2>/dev/null | awk '{print $1; exit}' || true)}"
+LAN_IP="${LAN_IP:-127.0.0.1}"
+WORKER_PORT="${SHYRKA_WORKER_PORT:-8090}"    # tier 2 range is 8081-8099; 8080 is the llama.cpp router (never touch)
+ROUTER="http://$LAN_IP:8080"
+REMOTE_ROOT='$HOME/reelwright'               # expanded on shyrka: models/, work/, src/longcat-avatar/
+NAME=reelwright-longcat
+here="$(cd "$(dirname "$0")/.." && pwd)"
+worker_dir="$here/workers/longcat-avatar"
+
+if [[ $(hostname) == shyrka* ]]; then HOST=local; fi
+remote() { # run a bash script on shyrka (stdin is the script)
+  if [[ $HOST == local ]]; then bash -s -- "$@"; else ssh -o BatchMode=yes "$HOST" "bash -s --$(printf ' %q' "$@")"; fi # ssh joins words: quote them
+}
+build_tag() { sed -n 's/.*REELWRIGHT_BUILD=\([^ ]*\).*/\1/p' "$worker_dir/Containerfile" | head -1; }
+image() { echo "localhost/reelwright-longcat-avatar:$(build_tag | sed 's/^rocm-//')"; }
+
+usage() {
+  cat <<EOF
+scripts/shyrka <command>   (host: $HOST, override with SHYRKA_HOST)
+
+  setup images        download the sd.cpp weights (Z-Image-Turbo, FLUX.2 klein 4B, Wan2.2 I2V-A14B, Wan2.2 VACE-Fun) into ~/image-models
+  setup audio         download Qwen3-TTS (VoiceDesign, Base) and ACE-Step 1.5 into ~/audio-models (~16 GB)
+  setup longcat       download the LongCat-Video-Avatar weights into ~/reelwright/models and check them
+                      against workers/longcat-avatar/weights-manifest.txt (~57 GB)
+  worker build        copy workers/longcat-avatar to shyrka and build the podman image ($(image))
+  worker start        start the worker on $LAN_IP:$WORKER_PORT (recreates it if the image changed)
+  worker stop [-f]    stop the worker; refuses while it is busy or has queued jobs unless -f
+  worker status       container state and /health
+  image build <name>  copy workers/<name> (qwen-tts, ace-step) to shyrka and build its one-shot job image in
+                      the background (log: ~/reelwright/src/<name>/build.log); \`image status <name>\` checks it
+  worker logs [N]     last N lines of the worker log (default 40)
+  mem                 free memory, GPU memory held by the router, and the router's loaded models
+  llm unload [model]  unload a llama.cpp router model (default: every loaded one). This affects every
+                      fleet user of port 8080: ask first. Models load again on the next request.
+  asr [--words] FILE...  transcribe local audio or video files with Whisper large-v3 (the weights in the
+                      LongCat image, ~4 GB of GPU memory: check \`mem\` first). --words adds word timestamps
+  voicesim FILE...    speaker-embedding cosine similarity (WavLM base-plus SV, ~0.4 GB, fetched once into
+                      ~/reelwright/models) of every file against every other: same voice scores high
+EOF
+}
+
+cmd_setup() {
+  case "${1:-}" in
+    images) remote < "$here/workers/sdcpp/fetch-models.sh" ;;
+    audio)
+      remote <<'EOF'
+set -euo pipefail
+m="$HOME/audio-models"; mkdir -p "$m"; cd "$m"
+hf download Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign --local-dir qwen3-tts/Qwen3-TTS-12Hz-1.7B-VoiceDesign
+hf download Qwen/Qwen3-TTS-12Hz-1.7B-Base --local-dir qwen3-tts/Qwen3-TTS-12Hz-1.7B-Base
+hf download ACE-Step/Ace-Step1.5 --local-dir ace-step/checkpoints
+echo "audio models ready in $m"
+EOF
+      ;;
+    longcat)
+      manifest="$(cat "$worker_dir/weights-manifest.txt")"
+      remote "$manifest" <<'EOF'
+set -euo pipefail
+m="$HOME/reelwright/models"; mkdir -p "$m"; cd "$m"
+# One --include/--exclude per pattern: given several values hf treats the rest as file names.
+hf download meituan-longcat/LongCat-Video --local-dir LongCat-Video \
+  --include config.json --include model_index.json --include 'scheduler/*' --include 'tokenizer/*' \
+  --include 'text_encoder/*' --include 'vae/*' --include dit/config.json --include 'dit/*.index.json'
+hf download meituan-longcat/LongCat-Video-Avatar-1.5 --local-dir LongCat-Video-Avatar-1.5 --exclude 'base_model_int8/*.safetensors'
+if diff <(find LongCat-Video-Avatar-1.5 LongCat-Video -type f -not -path '*/.cache/*' -printf '%p:%s\n' | LC_ALL=C sort) <(printf '%s\n' "$1"); then
+  echo "weights identical to weights-manifest.txt"
+else
+  echo "weights differ from weights-manifest.txt: the worker identity (and talking-shot keys) will change" >&2; exit 1
+fi
+EOF
+      ;;
+    *) usage; exit 2 ;;
+  esac
+}
+
+cmd_worker() {
+  case "${1:-}" in
+    build)
+      echo "copying $worker_dir to $HOST:~/reelwright/src/longcat-avatar"
+      if [[ $HOST == local ]]; then
+        mkdir -p ~/reelwright/src/longcat-avatar && tar -C "$worker_dir" --exclude __pycache__ -cf - . | tar -C ~/reelwright/src/longcat-avatar -xf -
+      else
+        tar -C "$worker_dir" --exclude __pycache__ -cf - . | ssh -o BatchMode=yes "$HOST" 'mkdir -p ~/reelwright/src/longcat-avatar && tar -C ~/reelwright/src/longcat-avatar -xf -'
+      fi
+      remote "$(image)" <<'EOF'
+set -euo pipefail
+cd ~/reelwright/src/longcat-avatar && podman build -t "$1" . && echo "built $1"
+EOF
+      ;;
+    start)
+      remote "$(image)" "$NAME" "$LAN_IP" "$WORKER_PORT" <<'EOF'
+set -euo pipefail
+img="$1" name="$2" ip="$3" port="$4"
+podman image exists "$img" || { echo "no image $img: run scripts/shyrka worker build" >&2; exit 2; }
+if podman container exists "$name" && [[ $(podman inspect -f '{{.ImageName}}' "$name") != "$img" ]]; then
+  echo "container $name uses another image: recreating it"; podman rm -f "$name" >/dev/null
+fi
+if podman container exists "$name"; then podman start "$name" >/dev/null
+else
+  podman run -d --name "$name" -p "$ip:$port:7860" \
+    --device /dev/kfd --device /dev/dri --group-add keep-groups --security-opt seccomp=unconfined \
+    -v "$HOME/reelwright/models:/models:ro" -v "$HOME/reelwright/work:/work" "$img" >/dev/null
+fi
+for _ in $(seq 60); do curl -sf "http://$ip:$port/health" && { echo; exit 0; }; sleep 2; done
+echo "worker did not answer on $ip:$port" >&2; podman logs --tail 20 "$name" >&2; exit 1
+EOF
+      ;;
+    stop)
+      remote "$NAME" "$LAN_IP" "$WORKER_PORT" "${2:-}" <<'EOF'
+set -euo pipefail
+h="$(curl -sf "http://$2:$3/health" || true)"
+if [[ $4 != -f && -n $h ]] && ! grep -q '"busy": null, "queued": 0' <<<"$h"; then
+  echo "worker is busy ($h); not stopping. Use -f to stop anyway (in-flight jobs are lost, re-run reel to resubmit)" >&2; exit 1
+fi
+podman stop "$1" >/dev/null && echo "stopped $1"
+EOF
+      ;;
+    status)
+      remote "$NAME" "$LAN_IP" "$WORKER_PORT" <<'EOF'
+podman ps -a --filter "name=^$1\$" --format '{{.Names}} {{.Image}} {{.Status}}'
+curl -s --max-time 5 "http://$2:$3/health" || echo "(no answer on $2:$3)"; echo
+EOF
+      ;;
+    logs) remote "$NAME" "${2:-40}" <<<'podman logs --tail "$2" "$1" 2>&1' ;;
+    *) usage; exit 2 ;;
+  esac
+}
+
+cmd_image() {
+  local what="${1:-}" name="${2:-}"
+  [[ -n $name && -f "$here/workers/$name/Containerfile" ]] || { echo "no workers/$name/Containerfile" >&2; exit 2; }
+  local tag; tag="localhost/reelwright-$name:$(sed -n 's/.*REELWRIGHT_BUILD=[a-z-]*-\([0-9][0-9]*\).*/\1/p' "$here/workers/$name/Containerfile" | head -1)"
+  case "$what" in
+    build)
+      if [[ $HOST == local ]]; then mkdir -p ~/reelwright/src/"$name" && tar -C "$here/workers/$name" --exclude __pycache__ -cf - . | tar -C ~/reelwright/src/"$name" -xf -
+      else tar -C "$here/workers/$name" --exclude __pycache__ -cf - . | ssh -o BatchMode=yes "$HOST" "mkdir -p ~/reelwright/src/$name && tar -C ~/reelwright/src/$name -xf -"; fi
+      remote "$name" "$tag" <<'EOF2'
+cd ~/reelwright/src/"$1" && (setsid nohup sh -c "podman build -t '$2' . && echo BUILD-OK '$2'" > build.log 2>&1 < /dev/null &)
+echo "building $2 on shyrka; follow with: scripts/shyrka image status $1"
+EOF2
+      ;;
+    status) remote "$name" "$tag" <<<'tail -n 3 ~/reelwright/src/"$1"/build.log 2>/dev/null; podman image exists "$2" && echo "image $2 present" || echo "image $2 missing"' ;;
+    *) usage; exit 2 ;;
+  esac
+}
+
+cmd_mem() {
+  remote "$ROUTER" <<'EOF'
+awk '/MemAvailable/ {printf "MemAvailable: %.1f GB\n", $2/1048576}' /proc/meminfo
+awk '{printf "GPU memory in GTT (router models live here, invisible in RSS): %.1f GB\n", $1/1073741824}' /sys/class/drm/card0/device/mem_info_gtt_used
+echo "router models loaded:"; curl -s "$1/models" | grep -o '"id":"[^"]*"[^}]*"status":{"value":"loaded"' | sed 's/"id":"\([^"]*\)".*/  \1/' || true
+EOF
+}
+
+cmd_llm() {
+  [[ ${1:-} == unload ]] || { usage; exit 2; }
+  remote "$ROUTER" "${2:-}" <<'EOF'
+set -euo pipefail
+models="$2"
+[[ -n $models ]] || models="$(curl -s "$1/models" | grep -o '"id":"[^"]*"[^}]*"status":{"value":"loaded"' | sed 's/"id":"\([^"]*\)".*/\1/')"
+[[ -n $models ]] || { echo "no router model is loaded"; exit 0; }
+for m in $models; do printf 'unload %s: ' "$m"; curl -s -X POST "$1/models/unload" -H 'content-type: application/json' -d "{\"model\":\"$m\"}"; echo; done
+EOF
+}
+
+# Copy local media to shyrka as 16 kHz mono WAVs and run a Python script inside the LongCat image on them.
+# Usage: run_audio_job <script.py> <args-before-files> -- FILE...
+run_audio_job() {
+  local script="$1"; shift
+  local pre=()
+  while [[ $# -gt 0 && $1 != -- ]]; do pre+=("$1"); shift; done
+  shift
+  [[ $# -gt 0 ]] || { usage; exit 2; }
+  local tmp; tmp="$(mktemp -d)"; trap "rm -rf '$tmp'" RETURN
+  local i=0 names=()
+  for f in "$@"; do
+    ffmpeg -v error -y -i "$f" -vn -ac 1 -ar 16000 "$tmp/$i.wav"; names+=("$i.wav=$f"); i=$((i + 1))
+  done
+  cp "$script" "$tmp/job.py"
+  local rdir="/tmp/reel-audio-$$"
+  if [[ $HOST == local ]]; then mkdir -p "$rdir" && cp "$tmp"/* "$rdir"/
+  else tar -C "$tmp" -cf - . | ssh -o BatchMode=yes "$HOST" "mkdir -p $rdir && tar -C $rdir -xf -"; fi
+  remote "$(image)" "$rdir" "${pre[@]}" "${names[@]}" <<'EOF'
+img="$1" dir="$2"; shift 2
+cd "$dir"
+podman run --rm --device /dev/kfd --device /dev/dri --group-add keep-groups --security-opt seccomp=unconfined \
+  -v "$HOME/reelwright/models:/models:ro" -v "$dir:/job" -w /job --entrypoint python3 "$img" /job/job.py "$@" 2>job.err
+rc=$?
+[[ $rc == 0 ]] || tail -n 20 job.err >&2
+rm -rf "$dir"
+exit $rc
+EOF
+}
+
+cmd_asr() {
+  local words=0
+  [[ ${1:-} == --words ]] && { words=1; shift; }
+  run_audio_job "$here/scripts/asr.py" "$words" -- "$@"
+}
+
+cmd_voicesim() {
+  remote <<<'d="$HOME/reelwright/models/wavlm-base-plus-sv"; [[ -f $d/config.json ]] || hf download microsoft/wavlm-base-plus-sv --local-dir "$d" >/dev/null'
+  run_audio_job "$here/scripts/voicesim.py" -- "$@"
+}
+
+case "${1:-help}" in
+  setup) shift; cmd_setup "$@" ;;
+  asr) shift; cmd_asr "$@" ;;
+  voicesim) shift; cmd_voicesim "$@" ;;
+  worker) shift; cmd_worker "$@" ;;
+  image) shift; cmd_image "$@" ;;
+  mem) cmd_mem ;;
+  llm) shift; cmd_llm "$@" ;;
+  help|-h|--help) usage ;;
+  *) usage; exit 2 ;;
+esac

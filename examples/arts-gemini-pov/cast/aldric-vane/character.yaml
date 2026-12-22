@@ -1,0 +1,15 @@
+id: aldric-vane
+name: Lord-Marshal Aldric Vane
+description: >
+  A broad-shouldered human man of about 58, close-cropped iron-grey hair and a short, well-kept grey beard,
+  weathered fatherly face with deep smile lines, kind pale-blue eyes, a small scar through the left eyebrow.
+  He wears polished steel plate pauldrons over a royal-blue tabard embroidered with a gold sunburst,
+  and a heavy oxblood cloak fastened with a gold clasp.
+sheet:
+  views: [front, three-quarter left, left profile, close-up warm smile, close-up stern]
+voice:
+  mode: design
+  description: "a warm, resonant baritone of a man in his late fifties: paternal, charismatic, slightly theatrical British stage delivery, like a 1990s television actor"
+  direction: "sincere and rousing, unhurried, every word meant"
+  gender: male
+  language: en-GB

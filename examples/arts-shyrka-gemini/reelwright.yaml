@@ -1,0 +1,31 @@
+# Tier 3 of docs/pipelines.md, Gemini only: scene A with the best current Google models and nothing on shyrka.
+# Stills: Nano Banana 2.1. Voice: Gemini 3.8 Flash TTS (one designed voice). Music: Lyria. Motion shots and
+# talking shots: Gemini Omni 1.2 Flash. The Gemini API takes no audio input (probed 2026-11-13), so in talking
+# shots Omni speaks the line itself in a voice it makes from the voice description; the picked TTS take only sets
+# the length, and assembly uses Omni's own speech track.
+# Inputs are copies of ../arts-shyrka-open (free-standing table, hands-only s3, s6 banner close-up); the cache is
+# shared with ../arts (link .reelwright/cache). Compare with ../arts-shyrka, ../arts-shyrka-open.
+name: arts-cutscenes-gemini
+
+delivery:
+  resolution: 1280x720
+  fps: 24
+  webm: { video: av1, targetKbps: 1200, audioKbps: 96 }
+  mp4: { targetKbps: 1800, audioKbps: 128 }
+  loudness: { integratedLufs: -16, truePeakDb: -1 }
+  subtitles: [en]
+
+adapters:
+  image: google/nano-banana-2.1
+  video.talking: google/omni-flash-1.2-talking
+  video.motion: google/omni-flash-1.2
+  tts: google/flash-tts-3.8
+  music: google/lyria
+  llm: google/gemini-3.8-flash
+
+budget:
+  # The user approved USD 25 for this whole variant (2026-11-13); check `reel ledger` between runs.
+  perRunUsd: 24
+  takes: { cast.sheet: 3, set.sheet: 2, tts: 3, keyframe: 3, video: 2, music: 3 }
+
+licencePolicy: clean

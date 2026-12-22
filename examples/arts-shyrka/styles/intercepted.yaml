@@ -1,0 +1,15 @@
+id: intercepted
+era: "covert field recording on a battered consumer camcorder, smuggled out of orc territory"
+promptPrefix: "Raw, unstaged documentary footage. Nobody is performing for a film crew."
+visual:
+  palette: ["#5a5240", "#8a7a3a", "#3b4a3f"]
+  lighting: "harsh overcast daylight, blown-out sky, deep shadows"
+  lens: "wide-angle consumer camcorder lens, handheld, autofocus slightly hunting"
+  composition: "off-centre, hurried framing"
+  medium: "worn VHS-C tape"
+negative: ["clean studio lighting", "cinematic composition", "text", "watermark"]
+look:
+  preset: found-footage
+  params: { shake: 0.65, grain: 0.85, crush: 0.6, desaturate: 0.55, flicker: 0.5, dropouts: 0.45, scratches: 0.5 }
+audio:
+  roomTone: "wind across rock, distant hammering on stone, a village murmuring"

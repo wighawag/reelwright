@@ -1,0 +1,47 @@
+job: extension
+config:
+  name: aldric_vane_klein4b_v1
+  process:
+    - type: sd_trainer
+      training_folder: /work/output
+      device: cuda:0
+      trigger_word: aldric_vane
+      network: { type: lora, linear: 32, linear_alpha: 32 }
+      save: { dtype: float16, save_every: 250, max_step_saves_to_keep: 8 }
+      datasets:
+        - folder_path: /work/train
+          caption_ext: txt
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          resolution: [512, 768, 1024]
+      train:
+        batch_size: 1
+        steps: 1500
+        gradient_accumulation: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        cache_text_embeddings: true
+        noise_scheduler: flowmatch
+        optimizer: adamw
+        lr: 1e-4
+        dtype: bf16
+      model:
+        name_or_path: black-forest-labs/FLUX.2-klein-base-4B
+        arch: flux2_klein_4b
+        quantize: false
+        quantize_te: false
+      sample:
+        sampler: flowmatch
+        sample_every: 500
+        width: 768
+        height: 768
+        prompts:
+          - "photo of aldric_vane, close-up, stern serious expression, frowning, plain dark backdrop"
+          - "photo of aldric_vane, medium shot in a stone war room, leaning on a map table, candlelight"
+        neg: ""
+        seed: 42
+        walk_seed: true
+        guidance_scale: 4
+        sample_steps: 25
+meta: { name: aldric_vane_klein4b_v1, version: "1.0" }

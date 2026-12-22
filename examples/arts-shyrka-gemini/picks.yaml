@@ -1,0 +1,90 @@
+# Written by `reel pick`. Each entry binds a node to one take by asset key.
+picks:
+  a-propaganda-briefing/keyframe:s1:
+    take: 2
+    key: 7eb32183fe6f2e1924d5b0408673f2fdb1bc0fbc10f2a025772e055e6b19938a
+    pickedAt: 2026-11-13T04:04:38.044Z
+  a-propaganda-briefing/keyframe:s2:
+    take: 2
+    key: c1f263d87aed1334fda508059fd4cbb31d0dc997db0927a4beb53dd92f118cbd
+    pickedAt: 2026-11-13T04:04:38.209Z
+  a-propaganda-briefing/keyframe:s3:
+    take: 0
+    key: bc49026b7b8d06cbe9cd7adaa58be12fac1863af16484529f436e5eb2df5fca6
+    pickedAt: 2026-11-13T04:04:38.347Z
+  a-propaganda-briefing/keyframe:s4:
+    take: 0
+    key: 39e49f04a4035dd07c47a0623ac9062f54731678038cd543d8eb5da53c57e0e3
+    pickedAt: 2026-11-13T04:04:38.480Z
+  a-propaganda-briefing/keyframe:s5:
+    take: 2
+    key: 1140bc02b3c007fd4f490ac28043ec35d4a4890262f79f3f34b530e5c2e981d6
+    pickedAt: 2026-11-13T04:12:07.370Z
+  a-propaganda-briefing/keyframe:s6:
+    take: 0
+    key: 021c4112b3a0181ef179c1de54bfefebd8bc72b5bc7c2e329210e75c5dafdc10
+    pickedAt: 2026-11-13T04:04:38.754Z
+  a-propaganda-briefing/keyframe:s7:
+    take: 0
+    key: 3b875ac3e14e4154a1f0d5469a9f8e4cb7125ca1527d428089e3ecd13036e62e
+    pickedAt: 2026-11-13T04:12:07.539Z
+  a-propaganda-briefing/line:l1:
+    take: 1
+    key: 44c11c7ebe847c9b7498068fdd9a70343269b5af19cf4f0de30d14208d997d98
+    pickedAt: 2026-11-13T04:10:05.627Z
+  a-propaganda-briefing/line:l2:
+    take: 0
+    key: 5c08b6e9a4238b8424c25ca912cf4e052f6d86081e9e2b53957c87cf9c70e4d1
+    pickedAt: 2026-11-13T04:10:05.791Z
+  a-propaganda-briefing/line:l3:
+    take: 2
+    key: 371362d6f279aa88143d24eb256292a84a8afa07cba2a1ad8e9d70f699579efa
+    pickedAt: 2026-11-13T04:10:05.935Z
+  a-propaganda-briefing/line:l4:
+    take: 2
+    key: e4f7f266816fadd6145ea7984e0adefbe26b96b03a0aa4c376f44d4e56e504c2
+    pickedAt: 2026-11-13T04:10:06.072Z
+  a-propaganda-briefing/line:l5:
+    take: 1
+    key: a134bcec3ace717173901c8cc0adb8ba0b5941a9362451c7bfea83be591a4e4d
+    pickedAt: 2026-11-13T04:10:06.211Z
+  a-propaganda-briefing/music:
+    take: 1
+    key: 2284cff00d0593096201ec55e11b78643766d4facc26041d31e3f1cb38d3f006
+    pickedAt: 2026-11-13T04:10:06.352Z
+  a-propaganda-briefing/video:s1:
+    take: 1
+    key: 49586385b2b0f41de3342d635c2ceafc0f5d4cf9d8e07dd00b6f4573993bbb5c
+    pickedAt: 2026-11-13T04:25:12.422Z
+  a-propaganda-briefing/video:s2:
+    take: 1
+    key: a73ee6a67f495f2b460ad6da2faff924f79a22c66023cab29c3156bc02ae8f24
+    pickedAt: 2026-11-13T04:25:12.585Z
+  a-propaganda-briefing/video:s3:
+    take: 0
+    key: 775bb6be40134119892f616e2b2af00299c79d057dd119e3b976925afab8f2bf
+    pickedAt: 2026-11-13T04:25:12.729Z
+  a-propaganda-briefing/video:s4:
+    take: 0
+    key: d783d0d36b3f15aed0df8cdd9369fe6646960f4b56242094b39763c54a1f64be
+    pickedAt: 2026-11-13T04:25:12.874Z
+  a-propaganda-briefing/video:s5:
+    take: 2
+    key: ff0f88531d26be1c6d8cd16155051cfe78ed3560cc054b48123221ad509de805
+    pickedAt: 2026-11-13T04:25:13.020Z
+  a-propaganda-briefing/video:s6:
+    take: 0
+    key: 97613c0fc915aad4df2e3b3c65035fb0eafee82b0ba5f2691f8ffcc0364c37d8
+    pickedAt: 2026-11-13T04:25:13.164Z
+  a-propaganda-briefing/video:s7:
+    take: 0
+    key: 265db473fbf6905832e010983417be12bf97ba1f3285299e2a534fa8d7c8614f
+    pickedAt: 2026-11-13T04:25:13.310Z
+  cast:aldric-vane:
+    take: 1
+    key: 43e5b8b6716d1e7447f161f70eff60d4a49eb98a08381536f3697a05fb14ff11
+    pickedAt: 2026-11-13T04:00:26.785Z
+  set:war-room:
+    take: 0
+    key: 8dd4a379c4350261e8f0cb2efbccdac07a3af7dac1ee916d34f75c2c60dcf315
+    pickedAt: 2026-11-13T04:00:26.917Z

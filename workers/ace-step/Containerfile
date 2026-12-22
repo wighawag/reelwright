@@ -1,0 +1,18 @@
+# reelwright one-shot job image: ACE-Step 1.5 (MIT, code and weights) on AMD ROCm (shyrka, gfx1151).
+# Build: scripts/shyrka image build ace-step. Run per job by local/ace-step-1.5 (no server, no port):
+#   podman run --rm --device /dev/kfd --device /dev/dri --group-add keep-groups --security-opt seccomp=unconfined \
+#     -v ~/audio-models/ace-step/checkpoints:/opt/ACE-Step-1.5/checkpoints:ro -v <job>:/job reelwright-ace-step:1
+FROM docker.io/rocm/pytorch:rocm10.1.0_ubuntu24.04_py3.12_pytorch_release_2.14.0
+
+RUN apt-get update && apt-get install -y --no-install-recommends git ffmpeg libsndfile1 && rm -rf /var/lib/apt/lists/*
+ARG ACESTEP_REF=ca1e85fe9430179831e6bc6be790c332190a3866
+RUN git clone https://github.com/ace-step/ACE-Step-1.5 /opt/ACE-Step-1.5 && cd /opt/ACE-Step-1.5 && git checkout ${ACESTEP_REF}
+# Upstream's ROCm requirements, with the base image's torch stack pinned so pip never replaces it.
+# The package itself goes in with --no-deps: its pyproject pins CUDA torch wheels and nano-vllm (we use the pt backend).
+RUN pip list --format=freeze | grep -iE '^(torch|torchaudio|torchvision|triton|numpy)==' > /opt/constraints.txt && \
+    cd /opt/ACE-Step-1.5 && pip install --no-cache-dir -c /opt/constraints.txt -r requirements-rocm.txt toml diskcache typer-slim pytorch-wavelets pywavelets && \
+    pip install --no-cache-dir --no-deps -e .
+COPY music.py /opt/reelwright/music.py
+ENV REELWRIGHT_BUILD=ace-step-1 ACESTEP_REF=${ACESTEP_REF} ACESTEP_LM_BACKEND=pt MIOPEN_FIND_MODE=FAST MIOPEN_LOG_LEVEL=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+WORKDIR /opt/ACE-Step-1.5
+ENTRYPOINT ["python3", "/opt/reelwright/music.py"]

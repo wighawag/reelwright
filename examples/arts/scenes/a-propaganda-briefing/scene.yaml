@@ -1,0 +1,75 @@
+id: a-propaganda-briefing
+title: "Briefing: The Greywater Frontier"
+style: fmv-1995
+set: war-room
+cast: [aldric-vane]
+lines:
+  - id: l1
+    speaker: aldric-vane
+    text: "Commander. Thank you for coming. Please, stand at ease."
+    direction: "warm, welcoming, a small smile"
+  - id: l2
+    speaker: aldric-vane
+    text: "Three days ago our survey wagons reached the Greywater frontier. What they found should have made us all rich."
+    direction: "confiding, leaning in slightly"
+  - id: l3
+    speaker: aldric-vane
+    text: "Instead, they found the orcs. Savage, numberless, and armed. They burn what they cannot carry."
+    direction: "grave, the smile gone"
+  - id: l4
+    speaker: aldric-vane
+    text: "Every settlement on that frontier is a family. Farmers. Children. Our people."
+    direction: "heartfelt, a slight catch in the voice"
+  - id: l5
+    speaker: aldric-vane
+    text: "Take your company north. Secure the vein. Protect the settlers. The Realm is counting on you, Commander."
+    direction: "rousing, building to a proud finish"
+shots:
+  - id: s1
+    kind: talking
+    line: l1
+    framing: medium
+    camera: static
+    action: "standing behind the map table, hands resting on its edge"
+  - id: s2
+    kind: talking
+    line: l2
+    framing: close-up
+    camera: static
+  - id: s3
+    kind: motion
+    durationS: 3
+    framing: insert
+    camera: static
+    # The keyframe is the moment before; the motion is the slam. Keep the clip's own audio for the impact.
+    startFrame: "Overhead close shot of the painted map table: a gloved fist raised a hand's width above the map, gripping a heavy carved gold marker, poised over the Greywater frontier where a cluster of small black orc figurines stands upright."
+    subject: "A gloved fist slams a heavy carved gold marker down hard onto the Greywater frontier of the painted map: the impact jolts the table and knocks the small black orc figurines over, scattering them across the map. One decisive, forceful motion."
+    keepAudio: true
+  - id: s4
+    kind: talking
+    line: l3
+    framing: medium
+    camera: slow push-in
+  - id: s5
+    kind: talking
+    line: l4
+    framing: close-up
+    camera: static
+  - id: s6
+    kind: motion
+    durationS: 3
+    framing: medium close-up
+    camera: "very slow, gentle push-in; the top of the banner and its hanging rod stay in frame"
+    subject: "The royal-blue and gold sunburst banner of the Realm hanging on the war-room wall, lit by candle sconces."
+    keepAudio: false
+  - id: s7
+    kind: talking
+    line: l5
+    framing: medium
+    camera: static
+    action: "straightens up proudly, gives a firm nod at the end"
+music:
+  cue: "a short heroic brass fanfare sting with timpani, ending on a bold major chord"
+  at: end
+  durationS: 6
+  gainDb: -4

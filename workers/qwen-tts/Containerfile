@@ -1,0 +1,13 @@
+# reelwright one-shot job image: Qwen3-TTS 12Hz 1.7B (Apache-2.0) on AMD ROCm (shyrka, gfx1151).
+# Build: scripts/shyrka image build qwen-tts. Run per job by local/qwen3-tts (no server, no port):
+#   podman run --rm --device /dev/kfd --device /dev/dri --group-add keep-groups --security-opt seccomp=unconfined \
+#     -v ~/audio-models/qwen3-tts:/models:ro -v <job>:/job reelwright-qwen-tts:1
+FROM docker.io/rocm/pytorch:rocm10.1.0_ubuntu24.04_py3.12_pytorch_release_2.14.0
+
+RUN apt-get update && apt-get install -y --no-install-recommends sox libsox-fmt-all libsndfile1 ffmpeg && rm -rf /var/lib/apt/lists/*
+# Never let pip replace the ROCm torch stack: pin what the base image ships.
+RUN pip list --format=freeze | grep -iE '^(torch|torchaudio|torchvision|triton|numpy)==' > /opt/constraints.txt && \
+    pip install --no-cache-dir -c /opt/constraints.txt qwen-tts==0.1.1
+COPY tts.py /opt/reelwright/tts.py
+ENV REELWRIGHT_BUILD=qwen-tts-1 MIOPEN_FIND_MODE=FAST MIOPEN_LOG_LEVEL=1 HF_HUB_OFFLINE=1
+ENTRYPOINT ["python3", "/opt/reelwright/tts.py"]

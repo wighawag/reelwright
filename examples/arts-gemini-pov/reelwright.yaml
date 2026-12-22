@@ -1,0 +1,30 @@
+# Scene A as one unbroken shot from the player's point of view, Google models only (tier 3 of docs/pipelines.md).
+# The Commander (the player) stands at the near side of the map table; Lord-Marshal Aldric Vane stands behind the far
+# side and speaks all five lines straight into the camera. No cuts and no inserts: the emotion is in his acting.
+# Stack as in ../arts-shyrka-gemini: Nano Banana 2.1 stills, Flash TTS 3.8 (the picked take only sets each turn's
+# length), Lyria, Gemini Omni 1.2 Flash speaking the lines itself. Inputs are copies of ../arts-shyrka-gemini; the
+# cache is shared with ../arts (link .reelwright/cache), so its sheets, voice takes and music are reused.
+name: arts-cutscenes-gemini-pov
+
+delivery:
+  resolution: 1280x720
+  fps: 24
+  webm: { video: av1, targetKbps: 1200, audioKbps: 96 }
+  mp4: { targetKbps: 1800, audioKbps: 128 }
+  loudness: { integratedLufs: -16, truePeakDb: -1 }
+  subtitles: [en]
+
+adapters:
+  image: google/nano-banana-2.1
+  video.talking: google/omni-flash-1.2-talking
+  video.motion: google/omni-flash-1.2
+  tts: google/flash-tts-3.8
+  music: google/lyria
+  llm: google/gemini-3.8-flash
+
+budget:
+  # The user approved USD 10 for this take (2026-11-13); check `reel ledger` between runs.
+  perRunUsd: 10
+  takes: { cast.sheet: 3, set.sheet: 2, tts: 3, keyframe: 3, video: 1, music: 3 }
+
+licencePolicy: clean

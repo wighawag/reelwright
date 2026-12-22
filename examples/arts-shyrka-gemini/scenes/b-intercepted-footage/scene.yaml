@@ -1,0 +1,25 @@
+id: b-intercepted-footage
+title: "Intercepted: Greywater"
+style: intercepted
+set: orc-village
+cast: [mother-ushk]
+lines:
+  - id: l1
+    speaker: mother-ushk
+    text: "The stone remembers us. We dug this gold before your kingdom had a name for it. We take only what feeds the village."
+    direction: "calm, patient, without anger"
+shots:
+  - id: s1
+    kind: motion
+    durationS: 4
+    framing: wide
+    camera: handheld
+    subject: "Handheld, slightly hidden view from behind rocks of the orc village terraced into the gold-veined hillside: smoke from forges, orc children carrying baskets of ore, an old orc woman looks up toward the camera."
+    characters: [mother-ushk]
+  - id: s2
+    kind: talking
+    line: l1
+    framing: medium close-up
+    camera: handheld
+    action: "she has seen the camera; she speaks to it directly, unafraid, gold-veined rock behind her"
+ambience: { gainDb: -14 }

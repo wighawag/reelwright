@@ -1,0 +1,81 @@
+id: a-propaganda-briefing
+title: "Briefing: The Greywater Frontier"
+style: fmv-1995
+set: war-room
+cast: [aldric-vane]
+# Lines unchanged from ../arts-shyrka-gemini, so the dialogue takes (which set each shot's length) are reused.
+lines:
+  - id: l1
+    speaker: aldric-vane
+    text: "Commander. Thank you for coming. Please, stand at ease."
+    direction: "warm, welcoming, a small smile"
+  - id: l2
+    speaker: aldric-vane
+    text: "Three days ago our survey wagons reached the Greywater frontier. What they found should have made us all rich."
+    direction: "confiding, leaning in slightly"
+  - id: l3
+    speaker: aldric-vane
+    text: "Instead, they found the orcs. Savage, numberless, and armed. They burn what they cannot carry."
+    direction: "grave, the smile gone"
+  - id: l4
+    speaker: aldric-vane
+    text: "Every settlement on that frontier is a family. Farmers. Children. Our people."
+    direction: "heartfelt, a slight catch in the voice"
+  - id: l5
+    speaker: aldric-vane
+    text: "Take your company north. Secure the vein. Protect the settlers. The Realm is counting on you, Commander."
+    direction: "rousing, building to a proud finish"
+# One fixed camera, the player's own eyes: the Commander stands at the near side of the map table and Aldric speaks
+# across it. The camera never cuts and never reframes; the emotion is in his acting, one gesture per line.
+# Two Omni extension chains (at most 30 s each, 3 to 10 s per turn): s1 from the keyframe, s2 and s3 extend it
+# (8 + 10 + 10 s); s4 starts on the frame where s3 is cut, s5 extends s4 (11 + 10 s). Within a chain Omni hears its
+# own earlier speech, so the voice carries over; the join between the chains is a frame-exact continuation.
+shots:
+  - id: s1
+    kind: talking
+    continuity: keyframe
+    line: l1
+    framing: "medium, from the eye level of a person standing at the near side of the map table"
+    camera: static
+    action: "standing upright a full step behind the far side of the map table, both gloved hands resting on its far edge; he smiles warmly and opens his right hand towards the camera in welcome, palm up, then lets it settle back on the table"
+    promptExtra: "The camera is the eyes of the Commander, who stands at the near side of the table looking across it at him: the table is between him and the camera, and he stands behind it on the floor, not in it. Framed from the waist up with clear space on both sides of him for his arms; the near edge of the painted map table runs along the bottom of the frame, with its carved wooden markers, a heavy gold marker and a cluster of small black orc figurines on the map near the river; the table legs are out of frame. Behind him there is only bare floor and the back wall with its banners: no second table."
+    videoPromptExtra: "One continuous take: no cuts, no transitions, no second shot; the camera stays on the same framing."
+  - id: s2
+    kind: talking
+    continuity: extend
+    line: l2
+    framing: "medium, from the eye level of a person standing at the near side of the map table"
+    camera: static
+    action: "he leans forward over the table on both hands and lowers his voice as if sharing a secret; on 'made us all rich' a small rueful smile"
+    videoPromptExtra: "One continuous take: no cuts, no transitions, no second shot; the camera stays on the same framing."
+  - id: s3
+    kind: talking
+    continuity: extend
+    line: l3
+    framing: "medium, from the eye level of a person standing at the near side of the map table"
+    camera: static
+    # First take: the hand swept towards a castle piece on the right and there was no strike. Name the target and the beat.
+    action: "the smile drains away; on 'Savage, numberless, and armed' his right hand moves to the small cluster of black orc figurines in the middle of the map, and on 'They burn what they cannot carry' he raises his gloved right fist and brings it down hard on the table right beside them, so the pieces jump and the thud is heard"
+    videoPromptExtra: "One continuous take: no cuts, no transitions, no second shot; the camera stays on the same framing."
+  - id: s4
+    kind: talking
+    continuity: cut-frame
+    line: l4
+    framing: "medium, from the eye level of a person standing at the near side of the map table"
+    camera: static
+    action: "he lays his right hand flat on his chest over the gold sunburst; his voice catches on 'Children', and he pauses for a breath before 'Our people'"
+    videoPromptExtra: "One continuous take: no cuts, no transitions, no second shot; the camera stays on the same framing."
+  - id: s5
+    kind: talking
+    continuity: extend
+    line: l5
+    framing: "medium, from the eye level of a person standing at the near side of the map table"
+    camera: static
+    action: "he draws himself up to his full height, shoulders back; on 'Take your company north' he points firmly at the far, northern edge of the map; on 'The Realm is counting on you, Commander' he looks straight into the camera and ends with one firm nod"
+    videoPromptExtra: "One continuous take: no cuts, no transitions, no second shot; the camera stays on the same framing."
+music:
+  # As in ../arts-shyrka-gemini: a dark end sting.
+  cue: "a short, solemn martial brass sting in a minor key over rolling low timpani, ending on a heavy, ominous held chord"
+  at: end
+  durationS: 6
+  gainDb: -4

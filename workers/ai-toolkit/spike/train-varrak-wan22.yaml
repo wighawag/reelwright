@@ -1,0 +1,49 @@
+# Wan2.2 T2V A14B character LoRA for Envoy Varrak (2026-11-27/28), applied to Wan2.2 VACE-Fun A14B in sd.cpp
+# (VACE-Fun's base model is Wan2.2-T2V-A14B, so its main blocks take T2V LoRAs, like the lightx2v ones).
+# Images only (num_frames 1), both experts trained (switch every 10 steps). This ai-toolkit pin loads Comfy-Org's
+# fp8_scaled experts and dequantizes them; unquantized (two bf16 experts) the first run was OOM-killed on the
+# 128 GB box with 121 GB free, so both experts and the text encoder are quantized to qfloat8 (quanto, plain torch
+# fallback on ROCm). Saved in the original Wan key layout
+# (diffusion_model.blocks.N.self_attn.q.lora_A), split into _high_noise and _low_noise files, which sd.cpp reads.
+job: extension
+config:
+  name: varrak_wan22_v1
+  process:
+    - type: sd_trainer
+      training_folder: /work/output
+      device: cuda:0
+      network: { type: lora, linear: 32, linear_alpha: 32 }
+      save: { dtype: float16, save_every: 250, max_step_saves_to_keep: 12 }
+      datasets:
+        - folder_path: /work/train
+          caption_ext: txt
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          num_frames: 1
+          resolution: [512, 768]
+      train:
+        batch_size: 1
+        steps: 2000
+        gradient_accumulation: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: flowmatch
+        timestep_type: linear
+        optimizer: adamw
+        lr: 1e-4
+        optimizer_params: { weight_decay: 1e-4 }
+        dtype: bf16
+        switch_boundary_every: 10
+        cache_text_embeddings: true
+        disable_sampling: true
+      model:
+        name_or_path: ai-toolkit/Wan2.2-T2V-A14B-Diffusers-bf16
+        arch: wan22_14b
+        quantize: true
+        qtype: qfloat8
+        quantize_te: true
+        qtype_te: qfloat8
+        low_vram: false
+        model_kwargs: { train_high_noise: true, train_low_noise: true }
+meta: { name: varrak_wan22_v1, version: "1.0" }
